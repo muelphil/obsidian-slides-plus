@@ -1,0 +1,49 @@
+/* Code in the colors of the slide theme. */
+.hljs {
+    display: block;
+    overflow-x: auto;
+    background: var(--se-colors-tint, rgb(128 128 128 / 0.12));
+    color: var(--r-main-color);
+}
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+    color: var(--se-colors-quiet, inherit);
+    font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-name,
+.hljs-tag,
+.hljs-section {
+    color: var(--r-link-color);
+}
+.hljs-string,
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-regexp,
+.hljs-attribute,
+.hljs-addition {
+    color: color-mix(in srgb, var(--se-secondary, currentcolor) 55%, var(--r-heading-color));
+}
+.hljs-title,
+.hljs-type,
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable {
+    color: var(--r-heading-color);
+}
+.hljs-section,
+.hljs-title,
+.hljs-strong {
+    font-weight: 600;
+}
+.hljs-emphasis {
+    font-style: italic;
+}
+.hljs-deletion {
+    opacity: 0.6;
+}

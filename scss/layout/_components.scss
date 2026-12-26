@@ -178,6 +178,11 @@
     text-decoration: underline wavy;
 }
 
+/* Nodes can be light on a dark slide. */
+.reveal .se-pele .pele-nodes text:not([fill]) {
+    fill: var(--pele-node-text, var(--pele-fg));
+}
+
 .reveal .se-pele {
     // Behind labels, so that lines do not cross them.
     --pele-bg: var(--r-background-color, transparent);

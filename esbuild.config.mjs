@@ -50,6 +50,7 @@ const FILES = [
     [lib('katex/dist/fonts', '*.woff2'), 'plugin/math/katex/dist/fonts'],
     [lib('mathjax', 'tex-chtml.js', 'LICENSE'), 'plugin/math/mathjax'],
     [lib('mathjax/input/tex/extensions', '**/*'), 'plugin/math/mathjax/input/tex/extensions'],
+    [['plugin/highlight/*.css'], 'plugin/highlight'],
     [['scss/theme/fonts/**/*'], 'dist/theme/fonts'],
     [['template/**/*'], 'template'],
 ];

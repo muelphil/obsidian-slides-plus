@@ -2,8 +2,8 @@
 const VARIABLES = {
     background: ["bg"],
     textColor: ["fg"],
-    primaryTextColor: ["fg"],
-    nodeTextColor: ["fg"],
+    primaryTextColor: ["fg", "node-text"],
+    nodeTextColor: ["fg", "node-text"],
     lineColor: ["line"],
     primaryColor: ["surface"],
     mainBkg: ["surface"],
@@ -70,10 +70,7 @@ function drawWithPele(element, source, config) {
 function applyVariables(element, variables) {
     const ignored = [];
     for (const [name, value] of Object.entries(variables)) {
-        const series = /^(?:pie|cScale|git)(\d+)$/.exec(name);
-        const targets =
-            VARIABLES[name] ??
-            (series ? [`series-${(Number(series[1]) % 8) + 1}`] : null);
+        const targets = VARIABLES[name] ?? seriesOf(name);
         if (targets) {
             for (const target of targets) {
                 element.style.setProperty(`--pele-${target}`, value);
@@ -87,6 +84,14 @@ function applyVariables(element, variables) {
     if (ignored.length > 0) {
         console.warn(`Pele ignores these settings: ${ignored.join(", ")}`);
     }
+}
+
+/** Mermaid counts pie slices from 1, and branches and scales from 0. */
+function seriesOf(name) {
+    const [, kind, number] = /^(pie|cScale|git)(\d+)$/.exec(name) ?? [];
+    if (!kind) return null;
+    const index = Number(number) - (kind === "pie" ? 1 : 0);
+    return [`series-${(index % 8) + 1}`];
 }
 
 async function drawWithMermaid(elements, revealConfig) {
