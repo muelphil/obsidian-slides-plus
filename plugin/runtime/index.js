@@ -1,4 +1,5 @@
 import { matchElements } from "./animate.js";
+import { keepBackgroundClasses } from "./backgrounds.js";
 import { createBehaviors } from "./behaviors.js";
 import { renderDiagrams } from "./diagrams.js";
 import { createOverlay } from "./overlay.js";
@@ -56,6 +57,7 @@ window.SlidesPlus = {
         settings.autoAnimateMatcher ??= matchElements;
         styleCharts(root);
         createOverlay(deck, config);
+        const restoreBackgroundClasses = keepBackgroundClasses(root);
         root.classList.toggle("se-preview", isPreview());
         root.classList.toggle("se-still", config.transitions === false);
         const isEditing = settings.editMode && isPreview();
@@ -63,6 +65,7 @@ window.SlidesPlus = {
             toolbar = createToolbar(root);
         }
         deck.on("ready", () => {
+            restoreBackgroundClasses();
             const steps = createNoteSteps(deck, config.noteSteps !== false);
             const shared = {
                 store: createStore(config),

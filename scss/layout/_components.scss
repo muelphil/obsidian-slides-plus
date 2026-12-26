@@ -1,5 +1,11 @@
 /* Built-in components. Themes can override all of this. */
 
+// Themes set variables, and Reveal would leave the page white.
+.reveal-viewport {
+    background-color: var(--r-background-color, #fff);
+    color: var(--r-main-color, #000);
+}
+
 .reveal .slides section[data-se-index] {
     font-size: var(--se-font-size);
 }
