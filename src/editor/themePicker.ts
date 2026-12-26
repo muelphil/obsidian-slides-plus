@@ -1,3 +1,4 @@
+import path from "node:path";
 import { type App, Modal, normalizePath, Setting, type TFile } from "obsidian";
 import type { CompiledDeck } from "../core/compile";
 import { MAIN_COLORS, mainColors, switchTheme } from "../core/resources/colors";
@@ -46,13 +47,11 @@ export class ThemePicker extends Modal {
             cls: "slides-plus-theme",
             attr: { "aria-pressed": String(isCurrent) },
         });
-        const picture = PICTURES.map((name) =>
-            normalizePath(`${theme.folders[0]}/${name}`),
-        ).find((path) => this.plugin.obsidianUtils.readFile(path) !== null);
+        const picture = this.pictureOf(theme);
         if (picture) {
             card.createEl("img", {
                 attr: {
-                    src: this.app.vault.adapter.getResourcePath(picture),
+                    src: picture,
                     alt: "",
                 },
             });
@@ -64,6 +63,18 @@ export class ThemePicker extends Modal {
                 switchTheme(properties, current, theme),
             );
         });
+    }
+
+    /** Built-in themes are in the plugin's folder, others in the vault. */
+    private pictureOf(theme: Theme): string | null {
+        const host = this.plugin.obsidianUtils;
+        const file = PICTURES.map((name) => `${theme.folders[0]}/${name}`).find(
+            (name) => host.readFile(name) !== null,
+        );
+        if (!file) return null;
+        const inVault = path.relative(host.vaultDirectory, host.locate(file));
+        const { adapter } = this.app.vault;
+        return adapter.getResourcePath(normalizePath(inVault));
     }
 
     /** A theme without a picture shows its two colors. */
