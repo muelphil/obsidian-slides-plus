@@ -2,7 +2,7 @@
 
 Write presentations in Markdown and see them next to your note in [Obsidian](https://obsidian.md).
 
-[**Documentation**](https://muelphil.github.io/obsidian-slides-plus/) · [**Example deck**](https://muelphil.github.io/obsidian-slides-plus/tour/) · [Themes](https://muelphil.github.io/obsidian-slides-plus/extend/themes) · [Changelog](CHANGELOG.md)
+[**Documentation**](https://muelphil.github.io/obsidian-slides-plus/) · [**Example deck**](https://muelphil.github.io/obsidian-slides-plus/tour/) · [Themes](https://muelphil.github.io/obsidian-slides-plus/guide/themes) · [Changelog](CHANGELOG.md)
 
 ![Slides from the example deck](imgs/slides.png)
 
@@ -11,10 +11,10 @@ Write presentations in Markdown and see them next to your note in [Obsidian](htt
 - **Values and logic**: the date, the current section, your own data, loops and conditions
 - **Citations and footnotes** from the paper notes in your vault
 - **Tools for presenting**: speaker view, whiteboard, slide menu, laser pointer, your phone as a remote, and [extensions](https://muelphil.github.io/obsidian-slides-plus/extend/extensions) of your own
-- **Themes in a folder**, with two built in, [your company's from a PowerPoint file](https://muelphil.github.io/obsidian-slides-plus/extend/themes#from-a-powerpoint-file), and components of your own
+- **[Themes](https://muelphil.github.io/obsidian-slides-plus/guide/themes)** from plain to chalkboard to LaTeX Beamer, with two main colors to change, [your company's from a PowerPoint file](https://muelphil.github.io/obsidian-slides-plus/extend/themes#from-a-powerpoint-file), and components of your own
 - **Export** to a folder that works offline, or to PDF
 - **Command line** to present, check and build decks without Obsidian
-- **[Skills for AI agents](https://muelphil.github.io/obsidian-slides-plus/extend/skills)**: [write a deck](skills/create-slides/SKILL.md), or [make a theme from a PowerPoint file](skills/pptx-to-theme/SKILL.md)
+- **[Skills for AI agents](https://muelphil.github.io/obsidian-slides-plus/extend/skills)**: [write a deck](skills/create-slides/SKILL.md), [make a theme](skills/create-theme/SKILL.md), or [make one from a PowerPoint file](skills/pptx-to-theme/SKILL.md)
 
 ## Install
 
@@ -55,7 +55,7 @@ Run the command **Show slide preview**. The [example deck](examples/Feature%20To
 - **A local web server.** The preview runs on `http://localhost:3000`, which only your computer can reach. It can read the files in your vault. You can change the port and the host in the settings.
 - **The internet**, only if a deck asks for it:
   - `mathEngine: mathjax` loads fonts from `cdn.jsdelivr.net`. The default, KaTeX, does not.
-  - The reveal.js themes `beige`, `blood`, `league`, `moon`, `night`, `simple`, `sky` and `solarized` load fonts from Google. The built-in themes `meridian` and `meridian-dark` do not.
+  - The reveal.js themes `beige`, `blood`, `league`, `moon`, `night`, `simple`, `sky` and `solarized` load fonts from Google. The built-in themes do not.
   - Images, videos, websites, styles and scripts that a deck names by their address.
 - **Files outside of the vault**, only images and notes that a deck names with a `file://` address, and the folder you export to.
 - **Your own scripts.** Extensions in your extensions folder run with full access, like a plugin. They are off until you turn them on.

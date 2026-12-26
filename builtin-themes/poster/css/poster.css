@@ -1,0 +1,174 @@
+@font-face {
+  font-family: "League Gothic";
+  src: url("../../../dist/theme/fonts/league-gothic/league-gothic.woff") format("woff");
+}
+
+:root {
+  --r-main-font-size: 40px;
+  --r-heading-font: "League Gothic", Impact, "Arial Narrow", sans-serif;
+  --r-heading-font-weight: 400;
+  --r-heading1-size: 300px;
+  --r-heading2-size: 340px;
+  --r-heading3-size: 112px;
+  --r-heading4-size: 62px;
+  --mr-side: 90px;
+  --mr-top: 48px;
+  --mr-radius: 0px;
+}
+
+.reveal :is(h1, h2, h3, h4, .mr-h1, .mr-h3) {
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.reveal .mr-content > :is(h3, .mr-h3):first-child {
+  margin-bottom: 0.35em;
+}
+
+.reveal .mr-title-text {
+  inset: 70px var(--mr-side) 80px;
+}
+
+.reveal .mr-title .mr-h1 {
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+  text-wrap: wrap;
+}
+
+/* Long titles get smaller letters. The template sets the class. */
+.reveal .po-long .mr-h1 {
+  font-size: 220px;
+}
+
+.reveal .po-longer .mr-h1 {
+  font-size: 160px;
+}
+
+.reveal .mr-subtitle {
+  margin: auto 0 0;
+  color: var(--se-colors-onCover);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.reveal .mr-byline {
+  margin-top: 0.4em;
+  color: var(--se-colors-onCover);
+  font-size: 0.9em;
+}
+
+.reveal .mr-title:has(.mr-title-extra > :not(h1, h2, h3)) .mr-title-text {
+  right: 40%;
+}
+
+.reveal .mr-section-text {
+  inset: 70px var(--mr-side) 80px;
+  color: var(--se-colors-onSection);
+}
+
+.reveal .mr-section h2 {
+  max-width: none;
+  margin-top: auto;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+  overflow-wrap: break-word;
+}
+
+/* Many topics below need the space. */
+.reveal .mr-section:has(.mr-agenda li:nth-child(7)) h2 {
+  font-size: 240px;
+}
+
+.reveal .mr-section:has(.mr-agenda li:nth-child(11)) h2 {
+  font-size: 170px;
+}
+
+.reveal .mr-kicker {
+  margin: 0;
+  color: inherit;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.reveal .mr-agenda {
+  width: 100%;
+  margin: 0.8em 0 0;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.reveal .mr-agenda a {
+  color: inherit;
+}
+
+.reveal .mr-statement .mr-content {
+  inset: 70px var(--mr-side) 80px;
+}
+
+.reveal .mr-statement .mr-content > p {
+  color: var(--se-colors-onCover);
+  font-family: var(--r-heading-font);
+  font-size: 5.2em;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.reveal .mr-statement strong {
+  color: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.08em;
+}
+
+/* A slide with a background of its own. */
+.reveal .mr-statement:is([data-background-gradient], [data-background-image], [data-background-video], .has-light-background) :is(.mr-content > p, .mr-source) {
+  color: var(--r-heading-color);
+}
+
+.reveal .mr-source {
+  color: var(--se-colors-onCover);
+  font-weight: 600;
+}
+
+.reveal .se-toc-2 {
+  font-family: var(--r-heading-font);
+  font-size: 1.6em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.reveal ul {
+  list-style-type: "■  ";
+}
+
+.reveal ul ul {
+  list-style-type: "–  ";
+}
+
+.reveal li::marker {
+  font-size: 0.75em;
+}
+
+.reveal ol > li::marker {
+  font-size: 1em;
+}
+
+.reveal blockquote::before {
+  color: var(--se-primary);
+}
+
+.mr-page {
+  color: var(--se-colors-heading);
+  font-family: var(--r-heading-font);
+  font-size: 44px;
+}
+
+.mr-progress {
+  height: 14px;
+  background: var(--se-primary);
+}

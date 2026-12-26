@@ -7,6 +7,40 @@ firstTemplate: title
 defaultTemplate: default
 overlay: frame
 
+# A deck changes these with `primary: "#7a3e9d"`, or below `vars:`,
+# and a slide with <!--slide primary=teal-->.
+vars:
+  primary: "#0b6e75"
+  secondary: "#e8963a"
+  # All other colors follow the two above. mix, darken, lighten, contrast and
+  # readable calculate them, and a deck can still set each one itself.
+  colors:
+    background: "#ffffff"
+    text: "{{ vars.primary | mix('#232a33', 75) }}"
+    heading: "{{ vars.primary | mix('#11151c', 72) }}"
+    link: "{{ vars.primary | readable(vars.colors.background) }}"
+    # Small gray text, and lines of tables
+    quiet: "{{ vars.colors.text | lighten(27) }}"
+    line: "{{ vars.primary | lighten(82) }}"
+    # Cards and code
+    tint: "{{ vars.primary | lighten(93) }}"
+    # ==Marked== text
+    highlight: "{{ vars.secondary | lighten(72) }}"
+    # Text on the primary color
+    onPrimary: "{{ vars.primary | contrast }}"
+    # Title slide: background, light in its corner, text
+    cover: "{{ vars.colors.heading }}"
+    coverGlow: "{{ vars.primary | mix(vars.colors.cover, 38) }}"
+    onCover: "{{ vars.colors.cover | contrast }}"
+    # Section slides
+    section: "{{ vars.colors.tint }}"
+    sectionGlow: "{{ vars.primary | mix(vars.colors.section, 70) }}"
+    onSection: "{{ vars.colors.heading }}"
+  # Section names (H2): bottom, top or none
+  sections: bottom
+  # The footer is on title and section slides, too
+  titleFrame: false
+
 options:
   width: 1600
   height: 900
@@ -17,24 +51,32 @@ options:
   controls: false
   progress: false
   # Charts use these in turn.
-  chartColors: ["#0b6e75", "#e8963a", "#7fb3b5", "#8a5a83", "#b9c46a", "#587077"]
-
-# A deck changes these below `vars:`, a slide with <!--slide name=value-->.
-vars:
-  accent: "#0b6e75"
-  tint: "#eef5f5"
-  # Background of the title slide, with a glow in the accent color
-  cover: "#0f2b33"
-  # Section names (H2): bottom, top or none
-  sections: bottom
+  chartColors:
+    - "{{ vars.primary }}"
+    - "{{ vars.secondary }}"
+    - "{{ vars.primary | mix(vars.colors.background, 50) }}"
+    - "{{ vars.secondary | mix(vars.primary, 45) | darken(25) }}"
+    - "{{ vars.secondary | mix(vars.colors.background, 50) }}"
+    - "{{ vars.colors.quiet }}"
 
 mermaid:
+  # Without it, Mermaid ignores the colors.
+  theme: base
   themeVariables:
     fontSize: 30px
-    primaryColor: "#eaf3f3"
-    primaryTextColor: "#0f2b33"
-    primaryBorderColor: "#0b6e75"
-    lineColor: "#0f2b33"
+    primaryColor: "{{ vars.colors.tint }}"
+    primaryTextColor: "{{ vars.colors.heading }}"
+    primaryBorderColor: "{{ vars.colors.link }}"
+    lineColor: "{{ vars.colors.text }}"
+    textColor: "{{ vars.colors.text }}"
+    edgeLabelBackground: "{{ vars.colors.background }}"
+    pie1: "{{ vars.primary }}"
+    pie2: "{{ vars.secondary }}"
+    pie3: "{{ vars.primary | mix(vars.colors.background, 50) }}"
+    pie4: "{{ vars.secondary | mix(vars.primary, 45) | darken(25) }}"
+    pie5: "{{ vars.secondary | mix(vars.colors.background, 50) }}"
+    pie6: "{{ vars.colors.quiet }}"
+    pieSectionTextColor: "{{ vars.colors.onPrimary }}"
 
 # Classes for <!--style class="…"-->. The editor offers them by element.
 classes:

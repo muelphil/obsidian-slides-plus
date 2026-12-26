@@ -1,0 +1,283 @@
+@font-face {
+  font-family: "Excalifont";
+  src: url("../fonts/excalifont.woff2") format("woff2");
+}
+
+:root {
+  --r-main-font: "Excalifont", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
+  --r-main-font-size: 40px;
+  --r-heading-font-weight: 400;
+  --r-heading1-size: 120px;
+  --r-heading2-size: 130px;
+  --r-heading3-size: 66px;
+  --r-heading4-size: 46px;
+  --mr-bold: 400;
+  --mr-side: 100px;
+  --mr-top: 62px;
+  --mr-bottom: 100px;
+  --mr-radius: 0px;
+  --cb-wobbly: 225px 18px 255px 15px / 15px 235px 18px 245px;
+  color-scheme: dark;
+}
+
+/* Traces of the sponge, and dust. */
+.reveal-viewport,
+.reveal :is(.mr-title, .mr-section)::before {
+  background-image: url("../assets/board.svg");
+  background-size: cover;
+}
+
+/* These have a background of their own. */
+.reveal :is(.mr-title, .mr-section)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+}
+
+.reveal :is(h1, h2, h3, h4, .mr-h1, .mr-h3) {
+  letter-spacing: 0;
+}
+
+.reveal :is(strong, b) {
+  color: var(--se-primary);
+}
+
+.reveal h4 {
+  color: var(--se-primary);
+}
+
+/* A line drawn below the title. */
+.reveal .mr-content > :is(h3, .mr-h3):first-child {
+  align-self: flex-start;
+  position: relative;
+  margin-bottom: 0.62em;
+}
+
+.reveal .mr-content > :is(h3, .mr-h3):first-child::after,
+.reveal .mr-section h2::after,
+.reveal .mr-title .mr-h1::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  bottom: -20px;
+  left: -8px;
+  height: 20px;
+  background: var(--se-primary);
+  mask: url("../assets/line.svg") center / 100% 100% no-repeat;
+}
+
+.reveal mark {
+  border-radius: 0.8em 0.3em 0.7em 0.35em;
+}
+
+.reveal kbd {
+  border: 2.5px solid var(--se-colors-line);
+  border-radius: var(--cb-wobbly);
+}
+
+.reveal ul ul {
+  padding-left: 1.4em;
+  list-style-type: "→  ";
+}
+
+.reveal li::marker {
+  color: var(--se-primary);
+}
+
+.reveal li input[type="checkbox"] {
+  border-radius: 6px 3px 7px 4px;
+}
+
+/* ---- Boxes with drawn borders ---- */
+
+.reveal :is(.card, .accent-box) > .se-slot,
+.reveal .se-slot:is(.card, .accent-box),
+.reveal .block:is(.card, .accent-box),
+.reveal .callout,
+.reveal .callout:has(.callout-content),
+.reveal pre code {
+  border: 3px solid var(--se-colors-quiet);
+  border-radius: var(--cb-wobbly);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.reveal .card > .se-slot.accent-box,
+.reveal .se-slot.accent-box,
+.reveal .block.accent-box {
+  border-color: var(--se-primary);
+  background: var(--se-primary);
+}
+
+.reveal .accent-box :is(h4, strong, li)::marker,
+.reveal .accent-box :is(h4, strong) {
+  color: inherit;
+}
+
+.reveal .callout,
+.reveal .callout:has(.callout-content) {
+  border-color: rgb(var(--callout-color));
+}
+
+.reveal .callout .callout-title {
+  color: rgb(var(--callout-color));
+}
+
+.reveal .callout .callout-icon {
+  color: inherit;
+}
+
+.reveal :not(pre) > code {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.reveal th {
+  border-bottom: 4px solid var(--se-primary);
+  color: var(--se-primary);
+  font-weight: 400;
+}
+
+.reveal :is(th, td) {
+  border-bottom-style: dashed;
+}
+
+.reveal th {
+  border-bottom-style: solid;
+}
+
+.reveal .se-figure img,
+.reveal .framed {
+  border: 10px solid #fffdf6;
+  border-bottom-width: 26px;
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+/* ---- Title: drawings on the right ---- */
+
+.reveal .mr-title::after {
+  content: "";
+  position: absolute;
+  right: 40px;
+  bottom: 90px;
+  width: 620px;
+  height: 620px;
+  background: linear-gradient(130deg, var(--se-secondary) 20%, #fff 45%, var(--se-primary) 78%);
+  mask: url("../assets/drawings.svg") center / contain no-repeat;
+  opacity: 0.85;
+}
+
+/* A picture takes their place. */
+.reveal .mr-title:has(.mr-title-extra > :not(h1, h2, h3))::after {
+  content: none;
+}
+
+.reveal .mr-title-text {
+  inset: 80px 640px 110px var(--mr-side);
+}
+
+.reveal .mr-title .mr-h1 {
+  position: relative;
+  align-self: flex-start;
+  margin-bottom: 0.45em;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.reveal .mr-section-text {
+  align-items: center;
+  justify-content: center;
+  inset: 80px 140px 120px;
+  text-align: center;
+}
+
+.reveal .mr-section h2 {
+  position: relative;
+  max-width: none;
+  letter-spacing: 0;
+}
+
+.reveal .mr-kicker {
+  margin-bottom: 0.4em;
+  color: var(--se-secondary);
+  font-size: 1.1em;
+}
+
+.reveal .mr-agenda {
+  width: auto;
+  margin: 1.9em 0 0;
+  font-size: 0.85em;
+  text-align: left;
+}
+
+.reveal .mr-agenda:not(:has(li:nth-child(4))) {
+  columns: 1;
+}
+
+.reveal .mr-statement .mr-content {
+  inset: 80px 140px 120px;
+  align-items: center;
+  text-align: center;
+}
+
+.reveal .mr-statement .mr-content > p {
+  font-size: 2.3em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.reveal .mr-statement strong {
+  color: var(--se-primary);
+}
+
+.reveal .se-toc-2 {
+  border-bottom-style: dashed;
+  border-bottom-width: 2px;
+}
+
+/* ---- Ledge ---- */
+
+.reveal .cb-page {
+  position: absolute;
+  right: 56px;
+  bottom: 44px;
+  color: var(--se-colors-quiet);
+  font-size: 32px;
+}
+
+.reveal .cb-ledge {
+  position: absolute;
+  inset: auto 0 0;
+  height: 30px;
+  background: linear-gradient(#c08a55, #a26f3e 35%, #7f5329);
+  box-shadow: 0 -5px 10px rgb(0 0 0 / 0.28);
+}
+
+.reveal .cb-chalk,
+.reveal .cb-sponge {
+  position: absolute;
+  bottom: 28px;
+  width: 82px;
+  height: 14px;
+  border-radius: 4px 7px 7px 4px;
+  background: linear-gradient(rgb(255 255 255 / 0.45), transparent 50%, rgb(0 0 0 / 0.18)) var(--se-primary);
+}
+
+.reveal .cb-second {
+  width: 60px;
+  background-color: var(--se-secondary);
+}
+
+.reveal .cb-white {
+  width: 44px;
+  background-color: #fbfbf6;
+}
+
+.reveal .cb-sponge {
+  right: 230px;
+  width: 120px;
+  height: 34px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(#5d4632 38%, #e9dfcd 38%, #cfc2ab);
+}

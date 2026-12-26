@@ -1,0 +1,162 @@
+/* These fonts come with Windows, macOS and most Linux systems. */
+:root {
+  --r-main-font: "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
+  --r-main-font-size: 40px;
+  --r-heading-font-weight: 400;
+  --r-heading1-size: 116px;
+  --r-heading2-size: 104px;
+  --r-heading3-size: 62px;
+  --r-heading4-size: 44px;
+  --mr-side: 150px;
+  --mr-top: 66px;
+  --mr-bottom: 100px;
+  --mr-radius: 0px;
+}
+
+.reveal :is(h1, h2, h3, h4, .mr-h1, .mr-h3) {
+  letter-spacing: 0;
+}
+
+.reveal h4 {
+  font-style: italic;
+}
+
+/* The title of a slide stands on a fine line. */
+.reveal .mr-content > :is(h3, .mr-h3):first-child {
+  margin-bottom: 0.6em;
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--se-colors-heading);
+}
+
+.reveal .mr-wide .mr-content > :is(h3, .mr-h3) {
+  margin-right: calc(var(--mr-side) - var(--mr-wide));
+}
+
+.reveal :is(.card, .accent-box) > .se-slot,
+.reveal .se-slot:is(.card, .accent-box),
+.reveal .block:is(.card, .accent-box) {
+  border-top: 3px solid var(--se-primary);
+}
+
+.reveal :is(th, td) {
+  border-bottom: 0;
+}
+
+/* Tables like in a book: lines above, below and under the head. */
+.reveal table {
+  border-top: 2px solid var(--se-colors-heading);
+  border-bottom: 2px solid var(--se-colors-heading);
+}
+
+.reveal th {
+  border-bottom: 1px solid var(--se-colors-heading);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.reveal blockquote {
+  padding-left: 1.6em;
+  font-style: italic;
+}
+
+/* ---- Title and section: centered between double lines ---- */
+
+.reveal :is(.mr-title-text, .mr-section-text) {
+  inset: 110px 200px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.reveal .mr-title .mr-h1 {
+  margin: 0;
+  padding: 0.5em 0.4em 0.55em;
+  border: solid var(--se-primary);
+  border-width: 6px 0 1px;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+.reveal .mr-subtitle {
+  margin: 1.1em 0 0;
+  font-size: 1.2em;
+  font-style: italic;
+}
+
+.reveal .mr-byline {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.8em;
+}
+
+/* With a picture on the title slide, the text moves to the left. */
+.reveal .mr-title:has(.mr-title-extra > :not(h1, h2, h3)) .mr-title-text {
+  right: 40%;
+  left: var(--mr-side);
+}
+
+.reveal .mr-section h2 {
+  max-width: none;
+  letter-spacing: -0.01em;
+}
+
+.reveal .mr-kicker {
+  margin: 0 0 0.6em;
+  color: var(--r-link-color);
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+.reveal .mr-agenda {
+  width: auto;
+  margin: 1.4em 0 0;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--se-colors-line);
+  columns: 1;
+  font-size: 0.85em;
+  font-style: italic;
+  text-align: center;
+}
+
+.reveal .mr-agenda:has(li:nth-child(6)) {
+  columns: 2;
+}
+
+.reveal .mr-statement .mr-content {
+  inset: 100px 200px 120px;
+  text-align: center;
+}
+
+.reveal .mr-statement .mr-content > p {
+  font-size: 2.2em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.reveal .se-toc-2 {
+  font-weight: 400;
+}
+
+/* ---- Footer: section in italics ---- */
+
+.mr-footer,
+.mr-header {
+  padding-right: var(--mr-side);
+  font-style: italic;
+}
+
+.mr-footer {
+  height: 84px;
+  font-size: 26px;
+}
+
+.reveal .se-sections a.active {
+  font-weight: 400;
+  color: var(--r-link-color);
+}
+
+.mr-progress {
+  height: 2px;
+  background: var(--se-primary);
+}

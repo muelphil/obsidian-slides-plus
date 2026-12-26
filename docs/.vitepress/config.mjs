@@ -1,5 +1,6 @@
 import { defineConfig } from "vitepress";
 import { argumentTables } from "./arguments.mjs";
+import { themeGallery } from "./gallery.mjs";
 import { liveSlides } from "./slides.mjs";
 
 const REPO = "https://github.com/muelphil/obsidian-slides-plus";
@@ -16,7 +17,11 @@ export default defineConfig({
     cleanUrls: true,
     srcExclude: ["vault/**"],
     markdown: { config: slides.markdown },
-    vite: { plugins: [argumentTables] },
+    vite: {
+        plugins: [argumentTables, themeGallery],
+        // Pictures of the themes are outside of the docs.
+        server: { fs: { allow: [".."] } },
+    },
     buildEnd: ({ outDir }) => slides.build(outDir),
     // The tour is made after the pages.
     ignoreDeadLinks: [/\/tour\//],
@@ -41,6 +46,7 @@ export default defineConfig({
                     page("Slides", "/guide/slides"),
                     page("Text, media and code", "/guide/content"),
                     page("Layout", "/guide/layout"),
+                    page("Themes", "/guide/themes"),
                     page("Motion and backgrounds", "/guide/motion"),
                     page("Diagrams and charts", "/guide/diagrams"),
                     page("Footnotes and citations", "/guide/references"),
@@ -52,7 +58,7 @@ export default defineConfig({
             {
                 text: "Make it yours",
                 items: [
-                    page("Themes", "/extend/themes"),
+                    page("Make a theme", "/extend/themes"),
                     page("Components", "/extend/components"),
                     page("Extensions", "/extend/extensions"),
                     page("Skills for AI agents", "/extend/skills"),

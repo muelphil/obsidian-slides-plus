@@ -47,7 +47,7 @@ theme: https://github.com/someone/slide-themes/tree/main/ink
 
 `main` can be a tag or a commit, too, so that your slides stay as they are. If the repository itself is the theme, leave out everything after its name. A theme that is in `Themes` of your own repository only needs its name.
 
-In Obsidian, [install the theme](/extend/themes#install-a-theme) as usual. The deck finds it by its address there.
+In Obsidian, [install the theme](/guide/themes#install-a-theme) as usual. The deck finds it by its address there.
 
 ::: details The theme is in a private repository
 1. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) that can only read the **Contents** of that repository.

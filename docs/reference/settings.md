@@ -12,7 +12,7 @@
 | | Footnotes and citations | [Style and numbers](/guide/references#choose-a-style) for decks that set nothing |
 | | Defaults file | Note or YAML file with [properties](/reference/properties) for all decks |
 | | Slide separators | Regular expressions |
-| **Themes** | Themes folder | [Your themes](/extend/themes) |
+| **Themes** | Themes folder | [Your themes](/guide/themes#install-a-theme) |
 | | Default slide theme, highlight theme | For decks that name none, or `theme: default`. Meridian in new installations |
 | | Assets directory | `css/`, `js/` and `html/` for decks without a theme folder |
 | | Slides | Transitions on or off, their style, centering, math engine |

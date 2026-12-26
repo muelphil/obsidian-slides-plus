@@ -5,11 +5,23 @@ import { print } from "./print";
 
 const PER_SHEET = 12;
 
+interface PictureOptions {
+    slides?: string;
+    /** File for one image of all pictures. */
+    sheet?: string;
+    program?: string;
+}
+
+interface Picture {
+    number: number;
+    data: Buffer;
+}
+
 /** Takes a picture of every slide, and overviews of twelve slides each. */
 export async function takePictures(
     url: string,
     out: string,
-    { slides, program }: { slides?: string; program?: string },
+    { slides, sheet, program }: PictureOptions,
 ): Promise<void> {
     await mkdir(out, { recursive: true });
     const browser = await Browser.open(program);
@@ -21,7 +33,7 @@ export async function takePictures(
         const total = await browser.evaluate<number>(
             "Reveal.getSlides().length",
         );
-        const pictures: { number: number; data: Buffer }[] = [];
+        const pictures: Picture[] = [];
         for (const number of selected(slides, total)) {
             await browser.evaluate(show(number));
             const data = await browser.picture();
@@ -33,11 +45,19 @@ export async function takePictures(
             }
         }
         for (let first = 0; first < pictures.length; first += PER_SHEET) {
-            const sheet = pictures.slice(first, first + PER_SHEET);
+            const part = pictures.slice(first, first + PER_SHEET);
             const name = `overview-${first / PER_SHEET + 1}.png`;
             await writeFile(
                 path.join(out, name),
-                await overview(browser, sheet),
+                await overview(browser, part),
+            );
+        }
+        if (sheet) {
+            await arrange(browser, pictures, { columns: 2, width: 1280 });
+            const isWebp = sheet.toLowerCase().endsWith(".webp");
+            await writeFile(
+                sheet,
+                await browser.picture(isWebp ? "webp" : "png"),
             );
         }
         print(`${pictures.length} of ${total} slides in ${out}`);
@@ -109,23 +129,36 @@ function show(number: number): string {
 
 async function overview(
     browser: Browser,
-    pictures: { number: number; data: Buffer }[],
+    pictures: Picture[],
 ): Promise<Buffer> {
-    const rows = Math.ceil(pictures.length / 3);
-    await view(browser, 1600, rows * 325 + 8);
+    await arrange(browser, pictures, { columns: 3, width: 1600, label: 17 });
+    return browser.picture();
+}
+
+/** Shows pictures in a grid, with their numbers if there is space for them. */
+async function arrange(
+    browser: Browser,
+    pictures: Picture[],
+    { columns, width, label = 0 }: Record<string, number>,
+): Promise<void> {
+    const gap = 8;
+    const item = (width - (columns + 1) * gap) / columns;
+    const row = Math.round((item * 9) / 16) + label + gap;
+    const rows = Math.ceil(pictures.length / columns);
+    await view(browser, width, rows * row + gap);
     const items = pictures.map(
         ({ number, data }) =>
             `<figure><figcaption>${number}</figcaption><img src="data:image/png;base64,${data.toString("base64")}"></figure>`,
     );
     const html = `<style>
-        body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px; background: #777; font: 14px sans-serif; color: #fff }
+        body { display: grid; grid-template-columns: repeat(${columns}, 1fr); gap: ${gap}px; margin: ${gap}px; background: #777; font: 14px/${label}px sans-serif; color: #fff }
         figure { margin: 0 } img { display: block; width: 100% }
+        figcaption { height: ${label}px; overflow: hidden }
     </style>${items.join("")}`;
     await browser.evaluate(
         `document.open(); document.write(${JSON.stringify(html)}); document.close();
         Promise.all([...document.images].map((image) => image.decode())).then(() => {})`,
     );
-    return browser.picture();
 }
 
 /** Runs in the presentation: what does not fit, is missing or too small. */

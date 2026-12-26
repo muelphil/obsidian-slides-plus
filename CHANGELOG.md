@@ -6,7 +6,9 @@ The first version of Slides++, based on Slides Extended 2.5.4. [Coming from Slid
 
 - Commands in HTML comments, or as Liquid tags: columns, quadrants, grids, slots, loops, conditions, values and filters
 - Components as notes, built in and your own
-- Theme folders with templates, overlays, values and inheritance. Built in: Meridian and Meridian Dark
+- Theme folders with templates, overlays, values and inheritance. Built in: Meridian, Plain and Paper, each also dark, Terminal, Poster, Chalkboard, and two that look like LaTeX Beamer
+- Two main colors, `primary` and `secondary`, change a whole theme. Its other colors are calculated
+- The command “Choose theme” shows all themes with pictures
 - Footnotes and citations with their own numbers, styles and lists
 - Extensions with their own options: citation keys, captions, whiteboard, slide menu, laser pointer, and your own
 - Whiteboard and drawings on slides that are saved, exported and printed. It takes the place of the chalkboard
@@ -20,7 +22,7 @@ The first version of Slides++, based on Slides Extended 2.5.4. [Coming from Slid
 - Editor: suggestions, previews of values, links to templates and components
 - Draw grids on a slide, and settings for a slide in YAML
 - Command line: `serve`, `check`, `build`, `install` and `pictures`
-- Skills for AI agents: create slides, and make a theme from a PowerPoint file
+- Skills for AI agents: create slides, make a theme, and make one from a PowerPoint file
 - Everything the plugin needs is in `main.js`. It no longer downloads files
 - Fixed: exports of decks with a background image named by a link, and large images in a split. Text with "note:" in the middle of a sentence is no longer cut off, and pie charts have a color for each part
 

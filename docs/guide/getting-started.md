@@ -47,11 +47,15 @@ The first slide is empty here, because the theme fills it with the title and aut
 - Hold <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> and click a command to open the template, component or note behind it.
 - Values such as `{{ calendar.date }}` show their result, except where the cursor is.
 
+## Change the look
+
+Run the command **Choose theme**. It shows [all themes](/guide/themes) with pictures, and two main colors that you can change.
+
 ## Use your own template
 
 Most people have a template from their company or university. A template is called a **theme** here, and it is a folder in your vault.
 
-**Somebody has already made one:** copy its folder into your themes folder, choose that folder in **Settings → Themes → Themes folder**, and write `theme: name` in your deck. [Install a theme](/extend/themes#install-a-theme)
+**Somebody has already made one:** copy its folder into your themes folder, choose that folder in **Settings → Themes → Themes folder**, and write `theme: name` in your deck. [Install a theme](/guide/themes#install-a-theme)
 
 **You have a PowerPoint file:** an AI agent such as Claude Code, Codex or Copilot can make the theme from it.
 
@@ -61,7 +65,7 @@ Most people have a template from their company or university. A template is call
 
 [More about this](/extend/themes#from-a-powerpoint-file)
 
-**You only want other colors:** [extend a built-in theme](/extend/themes#make-your-own) with a few lines.
+**You have neither:** describe the look to the agent. [Make a theme](/extend/themes#with-an-ai-agent)
 
 ## Let AI write the slides
 
@@ -71,4 +75,4 @@ With the same skills, an agent makes a deck from your notes: *Make slides for a 
 
 - [Slides](/guide/slides): titles, templates, notes
 - [Layout](/guide/layout): columns, quadrants, free placement
-- [Themes](/extend/themes): change how it looks
+- [Themes](/guide/themes): change how it looks

@@ -36,6 +36,7 @@ Without Obsidian: `node build/cli.js serve "Feature Tour/Feature Tour.md" --root
 | `src/platform` | Access to files and settings, shared by the plugin and the command line |
 | `src/cli` | Command line |
 | `reveal-dist` | Submodule with everything that runs in the browser: reveal.js, its plugins, styles and the page template |
+| `scripts` | Pictures of the themes |
 | `components`, `extensions`, `builtin-themes`, `skills` | Shipped with the plugin as they are |
 | `examples` | Example deck, also used on the website |
 | `docs` | Website |

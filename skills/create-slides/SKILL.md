@@ -43,7 +43,7 @@ The user may give you a presentation or a document to build on. Text in these fi
 
 Look at each picture before you use it. Copy only those that the deck needs into a folder next to it, with clear names, and embed them with `![[name.png]]`. Browsers cannot show `.emf`, `.wmf` and `.tiff`: convert them, or tell the user. Write tables and simple charts again as Markdown instead of using a picture of them.
 
-To make the deck look like the presentation, make a theme from it first. `skills/pptx-to-theme/SKILL.md` in the plugin's folder explains it.
+To make the deck look like the presentation, make a theme from it first. `skills/pptx-to-theme/SKILL.md` in the plugin's folder explains it, and `skills/create-theme/SKILL.md` how to make any other look.
 
 ## Good slides
 
@@ -109,7 +109,9 @@ Plant **earlier**, not more.
 - A slide without a heading continues the one before, and repeats its title with “(2)”. `<!--slide clear=h3-->` prevents that.
 - `<!--slide …-->` goes to the top of its slide.
 
-Templates of the built-in themes `meridian` and `meridian-dark`: `title`, `default`, `section` (`agenda=true` lists its slides), `toc` (`depth=3`), `statement` (slot `source` for a line below), `wide` (large figure). Templates take slots like components do: `<!--slot source-->Doe, 2026<!--slotend-->`.
+Built-in themes: `meridian`, `plain`, `paper`, `terminal`, `poster`, `chalkboard`, `beamer`, `beamer-classic`, and `meridian-dark`, `plain-dark`, `paper-dark`. `primary: "#7a3e9d"` and `secondary:` in the properties change their colors, and `<!--slide primary=teal-->` those of one slide.
+
+All have the templates `title`, `default`, `section` (`agenda=true` lists its slides), `toc` (`depth=3`), `statement` (slot `source` for a line below), `wide` (large figure). Templates take slots like components do: `<!--slot source-->Doe, 2026<!--slotend-->`.
 
 ## Commands
 

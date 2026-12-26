@@ -1,0 +1,31 @@
+# Sizes are those of LaTeX: a Beamer page is 160 × 90 mm, so 1 mm is 10 px here,
+# and 1 pt is 3.515 px. The letters are Beamer's own, at 11 pt.
+name: beamer
+extends: meridian
+description: LaTeX Beamer with its theme Madrid
+css: css/beamer.css
+vars:
+  # Beamer calls these “structure” and “alerted text”
+  primary: "#3333b3"
+  secondary: "#ff0000"
+  colors:
+    text: "#000000"
+    heading: "#000000"
+    link: "{{ vars.primary | readable(vars.colors.background) }}"
+    quiet: "#4d4d4d"
+    line: "#000000"
+    tint: "{{ vars.primary | darken(25) | lighten(90) }}"
+    highlight: "{{ vars.colors.background }}"
+    cover: "{{ vars.colors.background }}"
+    coverGlow: "{{ vars.colors.cover }}"
+    section: "{{ vars.colors.background }}"
+    sectionGlow: "{{ vars.colors.section }}"
+  # Navigation symbols in the corner, as in \setbeamertemplate{navigation symbols}
+  symbols: true
+options:
+  transition: none
+  backgroundTransition: none
+  highlightTheme: theme-colors
+mermaid:
+  themeVariables:
+    fontFamily: Latin Modern Sans, sans-serif

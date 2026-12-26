@@ -29,10 +29,17 @@ import {
     takeDefinitions,
 } from "./references/footnotes";
 import { classifySlideArgs, type SlideSettings } from "./render/attributes";
+import { deriveVars, fillIn } from "./render/derive";
+import { MAIN_COLORS } from "./resources/colors";
 import { ComponentLibrary } from "./resources/components";
 import { expandIncludes } from "./resources/includes";
 import { Library, stripBrackets } from "./resources/library";
-import { DEFAULT_THEME, type Theme, ThemeLibrary } from "./resources/theme";
+import {
+    DEFAULT_THEME,
+    type Theme,
+    ThemeLibrary,
+    type ThemeManifest,
+} from "./resources/theme";
 import { missingTheme, readThemeSource } from "./resources/themeSource";
 import { parse } from "./syntax/parser";
 import {
@@ -183,6 +190,25 @@ class DeckCompiler {
         }
     };
 
+    /** Options of a theme may be calculated from its values. */
+    private fillInOptions(
+        properties: Dict,
+        manifest: ThemeManifest,
+        defaults: Dict,
+        tools: { filters: Filters; print: Print },
+    ): void {
+        const options = { ...tools, report: this.report };
+        const values = mergeLayers(
+            layersOf(defaults).vars,
+            manifest.vars,
+            layersOf(this.input.properties).vars,
+        );
+        const vars = deriveVars(values, options);
+        for (const key of Object.keys(manifest.options ?? {})) {
+            properties[key] = fillIn(properties[key], { vars }, options);
+        }
+    }
+
     /** The first name that is a theme or a stylesheet. */
     private chooseTheme(...names: unknown[]): {
         name?: string;
@@ -252,6 +278,7 @@ class DeckCompiler {
                 ({ extension, api }) => extension.filters?.(api) ?? {},
             ),
         ) as Filters;
+        this.fillInOptions(properties, manifest, defaults, { filters, print });
         const source = this.transform("before", included.text, extensions);
         const lineAt = lineCounter(included.text);
         // Extensions can add lines, but the editor needs those of the note.
@@ -491,9 +518,19 @@ class DeckCompiler {
     }
 }
 
-function layersOf({ vars, mermaid }: Dict): { vars: Dict; mermaid: Dict } {
+/** `primary` and `secondary` are short for the values with these names. */
+function layersOf({ vars, mermaid, ...properties }: Dict): {
+    vars: Dict;
+    mermaid: Dict;
+} {
+    const colors = MAIN_COLORS.filter((name) => properties[name]);
     return {
-        vars: isDict(vars) ? vars : {},
+        vars: {
+            ...Object.fromEntries(
+                colors.map((name) => [name, properties[name]]),
+            ),
+            ...(isDict(vars) ? vars : {}),
+        },
         mermaid: isDict(mermaid) ? mermaid : {},
     };
 }

@@ -1,0 +1,495 @@
+/* Beamer's theme Madrid: inner theme “rounded” with shadows, outer theme
+   “infolines” without its head, color themes “whale” and “orchid”. */
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("../fonts/latin-modern-regular.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("../fonts/latin-modern-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("../fonts/latin-modern-bold.woff2") format("woff2");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("../fonts/latin-modern-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("../fonts/latin-modern-mono.woff2") format("woff2");
+}
+
+:root {
+  --r-main-font: "Latin Modern Sans", "CMU Sans Serif", sans-serif;
+  --r-main-font-size: 38.5px;    /* \normalsize, 10.95 pt */
+  --r-heading-font-weight: 400;
+  --r-heading1-size: 50.6px;     /* \Large, 14.4 pt */
+  --r-heading2-size: 50.6px;
+  --r-heading3-size: 50.6px;
+  --r-heading4-size: 38.5px;
+  --r-code-font: "Latin Modern Mono", "CMU Typewriter Text", monospace;
+
+  --bm-small: 0.913em;           /* \small below \normalsize */
+  --bm-foot: 31px;               /* height of the footline */
+  --bm-rounding: 14px;
+  --bm-shadow: 10px 12px 14px rgb(0 0 0 / 0.38);
+  --mr-bold: 700;
+  --mr-side: 38.5px;             /* 1em, from “infolines” */
+  --mr-wide: 38.5px;
+  --mr-radius: 0px;
+}
+
+.reveal :is(h1, h2, h3, h4, h5, h6, .mr-h1, .mr-h3) {
+  letter-spacing: 0;
+  text-wrap: wrap;
+}
+
+.reveal :is(p, li) {
+  line-height: 1.242;            /* 13.6 pt */
+}
+
+.reveal :is(h4, h5) {
+  color: var(--se-primary);
+}
+
+/* \alert */
+.reveal mark {
+  padding: 0;
+  background: none;
+  color: var(--se-secondary);
+}
+
+.reveal a {
+  text-decoration: none;
+}
+
+.reveal kbd {
+  border-width: 1.5px;
+  border-radius: 0;
+}
+
+/* ---- Frame: title, then the content in the middle of the rest ---- */
+
+.reveal .mr-content,
+.reveal .mr-wide .mr-content {
+  inset: 0 0 var(--bm-foot);
+  padding: 30px var(--mr-side);
+}
+
+.reveal .mr-content > :is(h2, h3, .mr-h3):first-child {
+  flex: none;
+  align-self: stretch;
+  margin: -30px calc(-1 * var(--mr-side)) 30px;
+  padding: 10px 30px 16px;
+  background: var(--se-primary);
+  color: var(--se-colors-onPrimary);
+  line-height: 1.25;
+}
+
+.reveal .mr-content > :is(h3, .mr-h3):first-child :is(strong, em, code, a) {
+  color: inherit;
+}
+
+/* A chart takes all the space. */
+.reveal .mr-content > :is(h2, h3, .mr-h3):first-child + :not(canvas),
+.reveal .mr-content > :first-child:not(h2, h3, .mr-h3) {
+  margin-top: auto;
+}
+
+.reveal .mr-content > :last-child:not(.se-footnotes, h3, .mr-h3, canvas) {
+  margin-bottom: auto;
+}
+
+/* ---- Lists: balls in the main color ---- */
+
+.reveal :is(ul, ol) {
+  margin: 0.35em 0 0.55em;
+  padding-left: 1.75em;
+  list-style: none;
+}
+
+.reveal li {
+  position: relative;
+}
+
+.reveal li + li,
+.reveal li > :is(ul, ol) {
+  margin-top: 0.22em;
+}
+
+.reveal li :is(ul, ol) {
+  font-size: var(--bm-small);
+}
+
+.reveal ul > li::before,
+.reveal ol > li::before,
+.reveal .se-toc-index,
+.reveal .se-toc-3::before {
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0, color-mix(in srgb, var(--se-primary) 45%, #fff) 14%, var(--se-primary) 55%, color-mix(in srgb, var(--se-primary) 55%, #000) 100%);
+}
+
+.reveal ul > li:has(> input[type="checkbox"], > p > input[type="checkbox"])::before {
+  content: none;
+}
+
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: -0.95em;
+  width: 0.46em;
+  height: 0.46em;
+}
+
+.reveal ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0.34em;
+  left: -2.1em;
+  width: 1.45em;
+  height: 1.45em;
+  color: #fff;
+  font-size: 0.56em;
+  line-height: 1.45em;
+  text-align: center;
+}
+
+.reveal ul ul,
+.reveal .center :is(ul, ol) {
+  list-style: none;
+}
+
+.reveal .accent-box li::before {
+  outline: 1.5px solid var(--se-colors-onPrimary);
+}
+
+/* ---- Blocks: callouts, and cards with a heading ---- */
+
+.reveal .callout {
+  --bm-block: var(--se-primary);
+}
+
+/* alertblock */
+.reveal .callout:is([data-type="warning"], [data-type="caution"], [data-type="attention"], [data-type="danger"], [data-type="error"], [data-type="bug"], [data-type="failure"], [data-type="fail"], [data-type="missing"]) {
+  --bm-block: var(--se-secondary);
+}
+
+/* exampleblock */
+.reveal .callout:is([data-type="example"], [data-type="tip"], [data-type="hint"], [data-type="important"], [data-type="success"], [data-type="check"], [data-type="done"]) {
+  --bm-block: #008000;
+}
+
+.reveal .callout,
+.reveal .callout:has(.callout-content),
+.reveal :is(.card, .accent-box) > .se-slot,
+.reveal .se-slot:is(.card, .accent-box),
+.reveal .block:is(.card, .accent-box) {
+  border: 0;
+  border-radius: var(--bm-rounding);
+  box-shadow: var(--bm-shadow);
+}
+
+.reveal .callout {
+  width: calc(100% - 16px);
+  margin: 0.35em 0 0.75em;
+  background: color-mix(in srgb, color-mix(in srgb, var(--bm-block) 75%, #000) 10%, var(--se-colors-background));
+  font-size: 1em;
+}
+
+.reveal .callout .callout-title {
+  padding: 6px 18px 8px;
+  background: color-mix(in srgb, var(--bm-block) 75%, #000);
+  color: #fff;
+}
+
+.reveal .callout-title-inner {
+  font-weight: 400;
+}
+
+.reveal .callout .callout-icon {
+  display: none;
+}
+
+.reveal .callout .callout-content {
+  margin: 0;
+  padding: 10px 18px 16px;
+}
+
+.reveal :is(.card, .accent-box) > .se-slot,
+.reveal .se-slot:is(.card, .accent-box),
+.reveal .block:is(.card, .accent-box) {
+  padding: 12px 18px 18px;
+}
+
+.reveal .card :is(h3, h4):first-child {
+  margin: -12px -18px 10px;
+  padding: 6px 18px 8px;
+  border-radius: var(--bm-rounding) var(--bm-rounding) 0 0;
+  background: color-mix(in srgb, var(--se-primary) 75%, #000);
+  color: #fff;
+  font-size: 1em;
+  line-height: 1.242;
+}
+
+/* ---- Text blocks ---- */
+
+.reveal blockquote {
+  margin: 0.3em 0 0.6em;
+  padding: 0 2.2em;
+  color: inherit;
+  font-size: 1em;
+  font-style: italic;
+}
+
+.reveal blockquote::before {
+  content: none;
+}
+
+.reveal table {
+  align-self: center;
+  font-size: 1em;
+}
+
+.reveal :is(th, td) {
+  padding: 0.08em 0.62em;
+  border: 0;
+}
+
+.reveal th {
+  border-bottom: 1.5px solid var(--se-colors-line);
+  font-weight: 400;
+}
+
+.reveal table.striped tbody tr:nth-child(odd) {
+  background: var(--se-colors-tint);
+}
+
+.reveal section :not(pre) > code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 1em;
+}
+
+.reveal pre {
+  font-size: 0.86em;
+  line-height: 1.2;
+}
+
+.reveal pre code {
+  padding: 0;
+  background: none;
+}
+
+.reveal .se-figure figcaption p {
+  color: inherit;
+  font-size: 0.913em;            /* \small */
+}
+
+/* ---- Title page ---- */
+
+.reveal .bm-title-page {
+  position: absolute;
+  inset: 0 var(--mr-side) var(--bm-foot);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.reveal .bm-title-box {
+  box-sizing: border-box;
+  width: calc(100% - 20px);
+  margin-bottom: 1.35em;
+  padding: 26px 28px 28px;
+  border-radius: var(--bm-rounding);
+  background: var(--se-primary);
+  box-shadow: var(--bm-shadow);
+  color: var(--se-colors-onPrimary);
+}
+
+.reveal .bm-title-box .mr-h1 {
+  margin: 0;
+  color: inherit;
+  font-size: var(--r-heading1-size);
+  line-height: 1.25;
+}
+
+.reveal .bm-subtitle:not(:empty) {
+  margin-top: 0.25em;
+}
+
+.reveal .bm-author {
+  margin-bottom: 1.1em;
+}
+
+.reveal .bm-institute:not(:empty) {
+  margin-bottom: 1.5em;
+  font-size: 0.73em;             /* \scriptsize */
+}
+
+/* A logo or picture stands below the date, as with \titlegraphic. */
+.reveal .mr-title-extra {
+  position: static;
+  color: inherit;
+}
+
+.reveal .mr-title-extra:has(> :not(h1, h2, h3)) {
+  margin-top: 1em;
+}
+
+/* ---- Contents ---- */
+
+.reveal .se-toc {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 0.95em;
+}
+
+.reveal .se-toc:has(.se-toc-2:nth-of-type(9)) {
+  display: block;
+}
+
+.reveal .se-toc-item {
+  align-items: center;
+}
+
+.reveal a.se-toc-2 {
+  padding: 0.1em 0;
+  border: 0;
+  color: var(--r-link-color);
+  font-weight: 400;
+}
+
+.reveal .se-toc-2 .se-toc-index {
+  flex: none;
+  width: 1.5em;
+  min-width: 0;
+  height: 1.5em;
+  color: #fff;
+  font-size: 0.62em;
+  line-height: 1.5em;
+  text-align: center;
+}
+
+.reveal .mr-toc-slide .se-toc:has(.se-toc-3) {
+  display: block;
+  font-size: 0.913em;
+}
+
+.reveal .se-toc .se-toc-3 {
+  margin: 0 0 0 1.7em;
+  color: var(--r-main-color);
+}
+
+.reveal .se-toc-3::before {
+  content: "";
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+}
+
+.reveal .bm-section .se-toc:has(.se-toc-3) {
+  gap: 0.35em;
+}
+
+.reveal .bm-section a.se-toc-2 {
+  padding: 0.25em 0;
+}
+
+/* A long outline goes in two columns. */
+.reveal .bm-section .se-toc:has(.se-toc-item:nth-child(12)) {
+  display: block;
+  columns: 2;
+  font-size: 0.913em;
+}
+
+.reveal .bm-section .se-toc:has(.se-toc-item:nth-child(12)) .se-toc-3 {
+  padding: 0.04em 0;
+}
+
+/* \tableofcontents[currentsection] */
+.reveal .bm-shaded {
+  opacity: 0.2;
+}
+
+.reveal .bm-section-text > h2 {
+  position: absolute;
+  top: 0;
+  clip-path: inset(50%);
+}
+
+/* ---- Statement ---- */
+
+.reveal .mr-statement .mr-content {
+  inset: 0 0 var(--bm-foot);
+  padding: 30px 160px;
+  text-align: center;
+}
+
+.reveal .mr-statement .mr-content > p {
+  font-size: 60.7px;             /* \LARGE, 17.28 pt */
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.reveal .mr-statement strong {
+  color: var(--se-secondary);
+  font-weight: 400;
+}
+
+/* ---- Footline and navigation symbols ---- */
+
+.reveal .bm-footline {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: var(--bm-foot);
+  font-size: 21.1px;             /* \tiny, 6 pt */
+  line-height: var(--bm-foot);
+  text-align: center;
+}
+
+.reveal .bm-footline > span {
+  overflow: hidden;
+  padding: 0 12px;
+  background: color-mix(in srgb, var(--se-primary) 50%, #000);
+  color: #fff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reveal .bm-footline > span:nth-child(2) {
+  background: color-mix(in srgb, var(--se-primary) 75%, #000);
+}
+
+.reveal .bm-footline > .bm-date {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4em;
+  padding-right: 24px;
+  background: var(--se-primary);
+  color: var(--se-colors-onPrimary);
+}
+
+.reveal .bm-symbols {
+  position: absolute;
+  right: 10px;
+  bottom: calc(var(--bm-foot) + 8px);
+  width: 330px;
+  height: 20px;
+  color: color-mix(in srgb, var(--se-primary) 40%, var(--se-colors-background));
+}

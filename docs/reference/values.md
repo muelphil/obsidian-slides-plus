@@ -42,4 +42,15 @@ A filter applies to the value right before it, so `vars.sites | length > 3` comp
 | `attribute` | Safe inside an HTML attribute |
 | `json` | JSON |
 
+### Colors
+
+| Filter | Result |
+| --- | --- |
+| `darken(20)`, `lighten(20)` | 20% black or white mixed in |
+| `mix("#fff", 80)` | 20% of the color, 80% of the other |
+| `contrast` | White or almost black, for text on this color. `contrast("#fff", "#222")` chooses between two |
+| `readable("#fff")` | The color, changed as far as needed to read it on this background |
+
+`{{ vars.primary | darken(30) }}` works in [themes](/extend/themes#colors), in the properties of a deck, and on slides, such as `bg="{{ vars.primary | lighten(85) }}"`.
+
 [Extensions](/extend/extensions) can add more.

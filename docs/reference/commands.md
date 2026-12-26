@@ -5,7 +5,7 @@ Commands are written `<!--name argument=value-->`, or `{% name argument=value %}
 | Command | Effect |
 | --- | --- |
 | `<!--slide template=toc-->` | [Settings of the slide](/guide/slides#settings-of-a-slide) |
-| `<!--set accent="#07a"-->` | Values from this slide on |
+| `<!--set primary="#07a"-->` | Values from this slide on |
 | `<!--style class="muted" color=red-->` | Classes, CSS and attributes for the element above |
 | `<!--mermaid fontSize="26px"-->` | Options for the diagrams on this slide |
 | `<!--if x-->` … `<!--elseif y-->` … `<!--else-->` … `<!--ifend-->` | Condition |

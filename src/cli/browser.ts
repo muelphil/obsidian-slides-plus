@@ -96,8 +96,11 @@ export class Browser {
         return (result as { value: T }).value;
     }
 
-    async picture(): Promise<Buffer> {
-        const { data } = await this.send("Page.captureScreenshot");
+    async picture(format: "png" | "webp" = "png"): Promise<Buffer> {
+        const { data } = await this.send("Page.captureScreenshot", {
+            format,
+            ...(format === "webp" ? { quality: 82 } : {}),
+        });
         return Buffer.from(data as string, "base64");
     }
 

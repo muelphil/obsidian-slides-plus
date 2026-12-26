@@ -1,0 +1,23 @@
+name: paper
+extends: meridian
+description: Serif letters on warm paper, for lectures and longer texts
+css: css/paper.css
+vars:
+  primary: "#8c2f1b"
+  secondary: "#b3872f"
+  colors:
+    background: "#faf6ed"
+    text: "#38302a"
+    heading: "#221b16"
+    quiet: "#75695e"
+    line: "#d9cfbd"
+    tint: "#f1eadb"
+    cover: "{{ vars.colors.background }}"
+    coverGlow: "{{ vars.colors.tint }}"
+    section: "{{ vars.colors.background }}"
+    sectionGlow: "{{ vars.colors.tint }}"
+options:
+  highlightTheme: theme-colors
+mermaid:
+  themeVariables:
+    fontFamily: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif

@@ -1,5 +1,6 @@
 /* Colors, fonts and sizes first, then layout, elements, templates and parts.
-   A theme with `extends: meridian` only needs the variables it changes. */
+   A theme with `extends: meridian` changes colors in its theme.yaml, and fonts
+   and sizes with the variables below. */
 
 @font-face {
   font-family: "Source Sans Pro";
@@ -25,38 +26,32 @@
 }
 
 :root {
-  --r-background-color: #fff;
   --r-main-font: "Source Sans Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --r-main-font-size: 40px;
-  --r-main-color: #1d3b44;
   --r-heading-font: var(--r-main-font);
-  --r-heading-color: #0f2b33;
   --r-heading-font-weight: 600;
   --r-heading1-size: 108px;
   --r-heading2-size: 88px;
   --r-heading3-size: 64px;
   --r-heading4-size: 46px;
   --r-code-font: "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
-  --r-link-color: #0b6e75;
 
-  --mr-on-accent: #fff;    /* text on the accent color */
-  --mr-mark: #e8963a;      /* progress, quotes, list numbers */
-  --mr-highlight: #fbe3c4; /* ==text== */
-  --mr-line: #d3e0e1;
-  --mr-quiet: #587077;
-  --mr-side: 110px;        /* space left and right */
-  --mr-top: 70px;          /* space above and below the content */
+  --mr-bold: 600;     /* weight of **bold** text */
+  --mr-side: 110px;   /* space left and right */
+  --mr-top: 70px;     /* space above and below the content */
   --mr-bottom: 96px;
-  --mr-wide: 44px;         /* space around a wide figure */
+  --mr-wide: 44px;    /* space around a wide figure */
   --mr-radius: 10px;
 }
 
-/* A slide can have values of its own. */
+/* Colors are values of the theme (theme.yaml). A slide can have its own. */
 :root,
 .reveal section[data-se-index],
 .reveal .se-overlay {
-  --mr-accent: var(--se-accent, #0b6e75);
-  --mr-tint: var(--se-tint, #eef5f5); /* cards, code, section slides */
+  --r-background-color: var(--se-colors-background);
+  --r-main-color: var(--se-colors-text);
+  --r-heading-color: var(--se-colors-heading);
+  --r-link-color: var(--se-colors-link);
 }
 
 .reveal-viewport {
@@ -71,8 +66,8 @@
 }
 
 .reveal ::selection {
-  background: var(--mr-mark);
-  color: #0f2b33;
+  background: var(--se-colors-highlight);
+  color: var(--r-heading-color);
 }
 
 /* ---- Layout ---- */
@@ -143,7 +138,7 @@
 }
 
 .reveal h6 {
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
   font-size: 0.9em;
 }
 
@@ -154,7 +149,7 @@
 
 .reveal :is(strong, b) {
   color: var(--r-heading-color);
-  font-weight: 600;
+  font-weight: var(--mr-bold);
 }
 
 .reveal a {
@@ -167,17 +162,17 @@
 .reveal mark {
   padding: 0 0.15em;
   border-radius: 0.15em;
-  background: var(--mr-highlight);
+  background: var(--se-colors-highlight);
   color: inherit;
 }
 
 .reveal del {
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
 }
 
 .reveal kbd {
   padding: 0.05em 0.4em;
-  border: 2px solid var(--mr-line);
+  border: 2px solid var(--se-colors-line);
   border-bottom-width: 4px;
   border-radius: 8px;
   font-family: inherit;
@@ -197,7 +192,7 @@
   width: 100%;
   margin: 0.8em 0;
   border: 0;
-  border-top: 2px solid var(--mr-line);
+  border-top: 2px solid var(--se-colors-line);
 }
 
 /* ---- Lists ---- */
@@ -223,11 +218,11 @@
 }
 
 .reveal li::marker {
-  color: var(--mr-accent);
+  color: var(--r-link-color);
 }
 
 .reveal ol > li::marker {
-  font-weight: 600;
+  font-weight: var(--mr-bold);
 }
 
 .reveal ol {
@@ -245,13 +240,13 @@
   width: 0.75em;
   height: 0.75em;
   margin: 0 0.45em 0 -1.2em;
-  border: 3px solid var(--mr-accent);
+  border: 3px solid var(--r-link-color);
   border-radius: 0.15em;
   vertical-align: -0.06em;
 }
 
 .reveal li input[type="checkbox"]:checked {
-  background: var(--mr-accent)
+  background: var(--se-primary)
     linear-gradient(45deg, transparent 0, transparent 100%);
   box-shadow: inset 0 0 0 3px var(--r-background-color);
 }
@@ -277,10 +272,10 @@
   position: absolute;
   top: 0.02em;
   left: 0;
-  color: var(--mr-mark);
+  color: var(--se-secondary);
   font-family: Georgia, serif;
   font-size: 2.4em;
-  font-weight: 600;
+  font-weight: var(--mr-bold);
   line-height: 1;
 }
 
@@ -324,7 +319,7 @@
 }
 
 .reveal .callout-title-inner {
-  font-weight: 600;
+  font-weight: var(--mr-bold);
 }
 
 .reveal .callout .callout-content {
@@ -348,14 +343,14 @@
 .reveal :is(th, td) {
   padding: 0.38em 1.1em 0.38em 0;
   border: 0;
-  border-bottom: 1px solid var(--mr-line);
+  border-bottom: 1px solid var(--se-colors-line);
   text-align: left;
 }
 
 .reveal th {
   border-bottom: 3px solid var(--r-heading-color);
   color: var(--r-heading-color);
-  font-weight: 600;
+  font-weight: var(--mr-bold);
 }
 
 .reveal :is(th, td):is([align="right"], [style*="right"]) {
@@ -380,7 +375,7 @@
 }
 
 .reveal table.striped tbody tr:nth-child(odd) {
-  background: var(--mr-tint);
+  background: var(--se-colors-tint);
 }
 
 .reveal table.full {
@@ -398,7 +393,7 @@
 .reveal :not(pre) > code {
   padding: 0.1em 0.32em;
   border-radius: 0.25em;
-  background: var(--mr-tint);
+  background: var(--se-colors-tint);
   color: var(--r-heading-color);
   font-size: 0.82em;
 }
@@ -461,12 +456,12 @@
 .reveal .se-figure figcaption p {
   text-align: left;
   margin-top: 0.6em;
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
   font-size: 0.75em;
 }
 
 .reveal .framed {
-  border: 1px solid var(--mr-line);
+  border: 1px solid var(--se-colors-line);
   border-radius: var(--mr-radius);
 }
 
@@ -501,12 +496,12 @@
 /* ---- Classes for <!--style class="…"--> and slots ---- */
 
 .reveal .muted {
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
   font-size: 0.8em;
 }
 
 .reveal .accent {
-  color: var(--mr-accent);
+  color: var(--r-link-color);
 }
 
 .reveal .lead {
@@ -519,21 +514,26 @@
 .reveal .block:is(.card, .accent-box) {
   padding: 0.7em 0.9em;
   border-radius: var(--mr-radius);
-  background: var(--mr-tint);
+  background: var(--se-colors-tint);
 }
 
 .reveal .card > .se-slot.accent-box,
 .reveal .se-slot.accent-box,
 .reveal .block.accent-box {
-  background: var(--mr-accent);
+  background: var(--se-primary);
 }
 
 .reveal .accent-box,
 .reveal .accent-box :is(h3, h4, strong, a, li, blockquote) {
-  color: var(--mr-on-accent);
+  color: var(--se-colors-onPrimary);
 }
 
 .reveal .accent-box li::marker {
+  color: inherit;
+}
+
+.reveal :is(.accent-box, .has-light-background, .has-dark-background) :not(pre) > code {
+  background: color-mix(in srgb, currentcolor 13%, transparent);
   color: inherit;
 }
 
@@ -561,7 +561,7 @@
 
 .reveal .mr-title .mr-h1 {
   margin: auto 0 0.35em;
-  color: #fff;
+  color: var(--se-colors-onCover);
   font-size: var(--r-heading1-size);
   letter-spacing: -0.025em;
   line-height: 1.02;
@@ -569,14 +569,14 @@
 
 .reveal .mr-subtitle {
   margin-bottom: auto;
-  color: rgb(255 255 255 / 0.85);
+  color: color-mix(in srgb, var(--se-colors-onCover) 85%, transparent);
   font-size: 1.15em;
   line-height: 1.3;
   text-wrap: balance;
 }
 
 .reveal .mr-byline {
-  color: rgb(255 255 255 / 0.7);
+  color: color-mix(in srgb, var(--se-colors-onCover) 70%, transparent);
   font-size: 0.75em;
 }
 
@@ -592,7 +592,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  color: #fff;
+  color: var(--se-colors-onCover);
 }
 
 /* ---- Section ---- */
@@ -607,6 +607,7 @@
 .reveal .mr-section h2 {
   max-width: 62%;
   margin: 0;
+  color: var(--se-colors-onSection);
   font-size: var(--r-heading1-size);
   letter-spacing: -0.025em;
   line-height: 1.04;
@@ -614,7 +615,7 @@
 
 .reveal .mr-kicker {
   margin-bottom: 0.7em;
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
   font-size: 0.85em;
   font-variant-numeric: tabular-nums;
 }
@@ -651,19 +652,19 @@
   margin: 0;
   color: var(--r-heading-color);
   font-size: 2em;
-  font-weight: 600;
+  font-weight: var(--mr-bold);
   letter-spacing: -0.02em;
   line-height: 1.16;
   text-wrap: balance;
 }
 
 .reveal .mr-statement strong {
-  color: var(--mr-accent);
+  color: var(--r-link-color);
 }
 
 .reveal .mr-source {
   margin-top: 1.2em;
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
   font-size: 0.85em;
 }
 
@@ -683,15 +684,15 @@
 
 .reveal .se-toc-2 {
   padding: 0.42em 0;
-  border-bottom: 1px solid var(--mr-line);
+  border-bottom: 1px solid var(--se-colors-line);
   color: var(--r-heading-color);
-  font-weight: 600;
+  font-weight: var(--mr-bold);
   break-after: avoid;
 }
 
 .reveal .se-toc-2 .se-toc-index {
   min-width: 1.1em;
-  color: var(--mr-accent);
+  color: var(--r-link-color);
   font-variant-numeric: tabular-nums;
 }
 
@@ -731,7 +732,7 @@
   box-sizing: border-box;
   height: 64px;
   padding: 0 60px 0 var(--mr-side);
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
   font-size: 24px;
   line-height: 1;
 }
@@ -754,7 +755,7 @@
   bottom: 0;
   left: 0;
   height: 5px;
-  background: var(--mr-mark);
+  background: var(--se-secondary);
 }
 
 /* Above the slide number, in the bottom right corner. */
@@ -783,7 +784,7 @@
 .reveal .se-sections a.active {
   flex: none;
   color: var(--r-heading-color);
-  font-weight: 600;
+  font-weight: var(--mr-bold);
 }
 
 /* More than five do not fit, so only the current one is shown. */
@@ -797,17 +798,17 @@
   color: inherit;
   font-size: inherit;
   opacity: 1;
-  text-decoration-color: var(--mr-mark);
+  text-decoration-color: var(--se-secondary);
 }
 
 .reveal .se-ref {
   margin-left: 0.1em;
-  color: var(--mr-accent);
-  font-weight: 600;
+  color: var(--r-link-color);
+  font-weight: var(--mr-bold);
 }
 
 .reveal .se-footnotes {
-  color: var(--mr-quiet);
+  color: var(--se-colors-quiet);
   font-size: 0.65em;
 }
 

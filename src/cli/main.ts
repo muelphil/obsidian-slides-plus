@@ -126,7 +126,7 @@ function isFolder(file: string): boolean {
 }
 
 async function pictures(
-    { decks: [deck], out, slides, browser }: CliOptions,
+    { decks: [deck], out, slides, sheet, browser }: CliOptions,
     host: NodeHost,
 ): Promise<number> {
     const { diagnostics } = host.compile(deck);
@@ -137,7 +137,11 @@ async function pictures(
     await server.start();
     try {
         const address = String(server.getTargetUrl({ path: deck }));
-        await takePictures(address, out, { slides, program: browser });
+        await takePictures(address, out, {
+            slides,
+            sheet,
+            program: browser,
+        });
     } finally {
         await server.stop();
     }

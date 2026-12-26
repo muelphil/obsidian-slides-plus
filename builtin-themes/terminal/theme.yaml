@@ -1,0 +1,27 @@
+name: terminal
+extends: meridian
+description: A dark window with typewriter titles, for code and technical talks
+css: css/terminal.css
+vars:
+  primary: "#4ade80"
+  secondary: "#fbbf24"
+  colors:
+    background: "{{ vars.primary | mix('#0a0d12', 95) }}"
+    text: "{{ vars.primary | mix('#d3dae3', 90) }}"
+    heading: "#f4f7fb"
+    quiet: "#8592a3"
+    line: "#2c3542"
+    tint: "{{ vars.primary | mix('#171d27', 96) }}"
+    highlight: "{{ vars.secondary | mix(vars.colors.background, 65) }}"
+    cover: "{{ vars.colors.background }}"
+    coverGlow: "{{ vars.primary | mix(vars.colors.cover, 82) }}"
+    section: "{{ vars.colors.background }}"
+    sectionGlow: "{{ vars.primary | mix(vars.colors.cover, 82) }}"
+options:
+  transition: none
+  backgroundTransition: none
+  highlightTheme: theme-colors
+mermaid:
+  themeVariables:
+    fontFamily: JetBrains Mono, Consolas, monospace
+    fontSize: 26px

@@ -1,5 +1,7 @@
 ---
 theme: meridian
+primary: "#0b6e75"
+secondary: "#e8963a"
 title: Slides++
 subtitle: Everything a deck can do, in one deck
 author: John Doe
@@ -492,13 +494,13 @@ Too few sites.
 > Every command and component also works as `{% … %}` while this is on. When you see the tags themselves above, it is off.
 
 ---
-<!--slide mood="calm" accent="#b4531a"-->
+<!--slide mood="calm" primary="#b4531a"-->
 
 ### Values for one slide
 
-`<!--slide mood="calm" accent="#b4531a"-->` applies to this slide only. The mood is **{{ vars.mood }}**.
+`<!--slide mood="calm" primary="#b4531a"-->` applies to this slide only. The mood is **{{ vars.mood }}**.
 
-This line uses the accent color of this slide.
+This line, titles and `code` follow the primary color of this slide.
 <!--style class="accent"-->
 
 - `<!--slide font-size=32-->` changes the size of the text
@@ -1032,11 +1034,33 @@ flowchart LR
 
 ---
 
+### Colors
+
+```yaml
+primary: "#0b6e75"
+secondary: "#e8963a"
+```
+
+Two properties change all colors of the theme, also in charts and diagrams. Functions calculate the others, and your own:
+
+<!--quadrants gap="0.7em"-->
+<!--slot nw class=card style="background: {{ vars.primary | darken(40) }}; color: {{ vars.primary | darken(40) | contrast }}"-->
+vars.primary | darken(40)
+<!--slot ne class=card style="background: {{ vars.primary | lighten(70) }}; color: {{ vars.primary | lighten(70) | contrast }}"-->
+vars.primary | lighten(70)
+<!--slot sw class=card style="background: {{ vars.primary | mix(vars.secondary, 50) }}; color: {{ vars.primary | mix(vars.secondary, 50) | contrast }}"-->
+vars.primary | mix(vars.secondary, 50)
+<!--slot se class=card style="background: {{ vars.secondary }}; color: {{ vars.secondary | contrast }}"-->
+vars.secondary | contrast for this text
+<!--quadrants-end-->
+
+---
+
 ### Themes
 
-- **Built in**: `meridian` and `meridian-dark`
+- **Built in**: `meridian`, `plain`, `paper`, `chalkboard`, `beamer` and more. The command **Choose theme** shows all
 - **Your own**: a folder with `theme.yaml`, and next to it templates, components, an overlay and CSS. `extends: meridian` keeps the rest
-- **Your company's**: an AI agent makes one from a PowerPoint file, with a skill of this plugin
+- **By an AI agent**: describe the look, or give it a PowerPoint file. Skills for both come with the plugin
 - **From GitHub**: clone the repository into your themes folder, and write its name or address
 
 ```yaml
@@ -1051,6 +1075,7 @@ theme: https://github.com/someone/slide-themes/tree/main/ink
 <!--slot left-->
 ```yaml
 theme: meridian
+primary: "#0b6e75"
 transition: fade
 vars:
   sections: none
@@ -1123,7 +1148,7 @@ This is a whole one: `{{ title | shout }}`, and <kbd>A</kbd> shows a message in 
 - <kbd>Ctrl</kbd> + click opens a template, component or paper
 - Problems of a slide show in the preview, with their line
 
-**For AI agents**, two skills come with the plugin: one writes decks, and one turns a PowerPoint file into a theme.
+**For AI agents**, three skills come with the plugin: one writes decks, one makes themes, and one turns a PowerPoint file into a theme.
 
 ---
 <!--slide skip=true-->

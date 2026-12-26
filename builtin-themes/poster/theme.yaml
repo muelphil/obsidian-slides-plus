@@ -1,0 +1,26 @@
+name: poster
+extends: meridian
+description: Very large letters and full colors, for short talks and pitches
+css: css/poster.css
+vars:
+  primary: "#ff4a1c"
+  secondary: "#ffd02b"
+  colors:
+    background: "#fffdf7"
+    text: "#241f1c"
+    heading: "#141110"
+    quiet: "#6f6660"
+    line: "#ddd6cb"
+    tint: "{{ vars.secondary | lighten(78) }}"
+    highlight: "{{ vars.secondary }}"
+    cover: "{{ vars.primary }}"
+    coverGlow: "{{ vars.colors.cover }}"
+    onCover: "{{ vars.colors.cover | contrast }}"
+    section: "{{ vars.secondary }}"
+    sectionGlow: "{{ vars.colors.section }}"
+    onSection: "{{ vars.colors.section | contrast('#ffffff', vars.colors.heading) }}"
+  sections: none
+options:
+  transition: slide
+  backgroundTransition: slide
+  highlightTheme: theme-colors

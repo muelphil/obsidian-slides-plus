@@ -1,0 +1,14 @@
+name: plain-dark
+extends: plain
+description: Dark variant of Plain
+vars:
+  primary: "#7ea2ff"
+  secondary: "#f2c14e"
+  colors:
+    background: "#121214"
+    text: "#d6d6da"
+    heading: "#ffffff"
+    quiet: "#9a9aa2"
+    line: "#36363b"
+    tint: "#1f1f23"
+    highlight: "{{ vars.secondary | mix(vars.colors.background, 62) }}"

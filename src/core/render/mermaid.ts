@@ -1,3 +1,4 @@
+import { COLOR_FILTERS } from "../expression/colors";
 import { fenceRanges } from "../syntax/ranges";
 import { type Dict, isDict, mergeLayers, type ResourceHost } from "../types";
 
@@ -49,9 +50,11 @@ export function configureDiagrams(
         if (!match) continue;
         const [, fence, source] = match;
         const { properties, body } = splitDiagram(source, host);
-        const config = mergeLayers(
-            inherited,
-            isDict(properties.config) ? properties.config : {},
+        const config = withReadableNodes(
+            mergeLayers(
+                inherited,
+                isDict(properties.config) ? properties.config : {},
+            ),
         );
         if (Object.keys(config).length === 0) continue;
         const head = Object.entries({ ...properties, config }).map(
@@ -61,6 +64,31 @@ export function configureDiagrams(
         cursor = end;
     }
     return result + markdown.slice(cursor);
+}
+
+/**
+ * A diagram that only sets the color of its nodes gets the theme's color for
+ * their text, which can be light on light.
+ */
+function withReadableNodes(config: Dict): Dict {
+    const { themeVariables } = config;
+    if (!isDict(themeVariables)) return config;
+    const { primaryColor, primaryTextColor } = themeVariables;
+    if (!primaryColor || !primaryTextColor) return config;
+    try {
+        return mergeLayers(config, {
+            themeVariables: {
+                primaryTextColor: COLOR_FILTERS.contrast(
+                    primaryColor,
+                    primaryTextColor,
+                    COLOR_FILTERS.contrast(primaryColor),
+                ),
+            },
+        });
+    } catch {
+        // Let the diagram renderer report what is not a color.
+        return config;
+    }
 }
 
 function splitDiagram(source: string, host: ResourceHost) {

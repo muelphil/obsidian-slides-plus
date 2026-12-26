@@ -54,7 +54,10 @@ describe("completion", () => {
     it.each([
         ["<!--slide template=|", ["default"]],
         ['<!--slide overlay="b|', ["bar"]],
-        ["<!--slide theme=|", ["base", "meridian", "meridian-dark"]],
+        [
+            "<!--slide theme=b|",
+            ["base", "beamer", "beamer-classic", "chalkboard"],
+        ],
         ['<!--style class="compact s|', ["striped"]],
         ["<!--pair-->\n<!--slot l|", ["left"]],
         ["[@za|", ["zang2024"]],

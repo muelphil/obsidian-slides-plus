@@ -1,0 +1,40 @@
+name: chalkboard
+extends: meridian
+description: Handwriting on a green board, for lessons and workshops
+css: css/chalkboard.css
+vars:
+  # Two sticks of chalk
+  primary: "#ffd95e"
+  secondary: "#ff9f8c"
+  colors:
+    background: "#29473b"
+    text: "#eef2ea"
+    heading: "#ffffff"
+    quiet: "#b3c6ba"
+    line: "#6f8c7e"
+    tint: "{{ vars.colors.background | lighten(9) }}"
+    highlight: "{{ vars.secondary | mix(vars.colors.background, 55) }}"
+    cover: "{{ vars.colors.background }}"
+    coverGlow: "{{ vars.colors.cover }}"
+    section: "{{ vars.colors.background }}"
+    sectionGlow: "{{ vars.colors.section }}"
+  sections: none
+  titleFrame: true
+options:
+  transition: none
+  backgroundTransition: none
+  highlightTheme: theme-colors
+  chartColors:
+    - "{{ vars.primary }}"
+    - "{{ vars.secondary }}"
+    - "#8fd0ff"
+    - "#b7e38b"
+    - "#d9b5ff"
+    - "#ffffff"
+mermaid:
+  renderer: mermaid
+  look: handDrawn
+  themeVariables:
+    fontFamily: Excalifont, "Segoe Print", cursive
+    primaryTextColor: "{{ vars.colors.text }}"
+    primaryBorderColor: "{{ vars.primary }}"

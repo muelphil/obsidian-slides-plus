@@ -22,6 +22,7 @@ Options
                         vault around the deck, or the current folder.
   --config <file>       JSON settings. The default is the plugin's data.json.
   --themes <folder>     Folder with themes, inside the root (Themes)
+  --theme <name>        Theme for decks that name none
   --components <folder> Folder with components, inside the root
   --assets <folder>     Built reveal-dist folder
   --port <number>       Port for serve (3000)
@@ -32,6 +33,8 @@ Options
   --site                Like --shared, with a start page: the only deck, or a
                         list of all
   --slides <numbers>    Slides for pictures, such as 3 or 1,4-6 (all)
+  --sheet <file>        Also save the pictures as one .webp or .png, two in a row.
+                        As preview.webp in a theme, "Choose theme" shows it
   --browser <file>      Chrome or Edge, when pictures cannot find it
   --json                Print the result of check as JSON
 `;
@@ -50,6 +53,7 @@ export interface CliOptions {
     site: boolean;
     json: boolean;
     slides?: string;
+    sheet?: string;
     browser?: string;
     settings: SlidesPlusSettings;
 }
@@ -88,12 +92,14 @@ export function readOptions(argv: string[], scriptFolder: string): CliOptions {
         site,
         json: values.json ?? false,
         slides: values.slides,
+        sheet: values.sheet,
         browser: values.browser,
         settings: {
             ...settings,
             themesDirectory:
                 values.themes || settings.themesDirectory || "Themes",
             ...(values.port ? { port: values.port } : {}),
+            ...(values.theme ? { theme: values.theme } : {}),
             ...(values.components
                 ? { componentsDirectory: values.components }
                 : {}),
@@ -119,6 +125,8 @@ function parse(argv: string[]) {
                 site: { type: "boolean" },
                 json: { type: "boolean" },
                 slides: { type: "string" },
+                sheet: { type: "string" },
+                theme: { type: "string" },
                 browser: { type: "string" },
             },
         });

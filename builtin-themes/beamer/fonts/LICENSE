@@ -1,0 +1,15 @@
+Latin Modern Sans and Latin Modern Mono
+
+Copyright 2003-2009 B. Jackowski and J. M. Nowacki (on behalf of TeX users groups)
+
+These files are modified: they only have the letters of Latin and Greek, and are
+converted to WOFF2. The complete original fonts are at
+https://ctan.org/pkg/lm
+
+This work is released under the GUST Font License, version 1.0 or later:
+https://www.gust.org.pl/projects/e-foundry/licenses/GUST-FONT-LICENSE.txt
+
+The GUST Font License is legally the LaTeX Project Public License (LPPL),
+version 1.3c or later, with a request, but not a legal requirement, that
+derived works be distributed only after changing the names of the fonts.
+https://www.latex-project.org/lppl/

@@ -1,0 +1,14 @@
+name: paper-dark
+extends: paper
+description: Dark variant of Paper
+vars:
+  primary: "#e0876c"
+  secondary: "#d9b265"
+  colors:
+    background: "#1f1a16"
+    text: "#ddd3c4"
+    heading: "#f6eedf"
+    quiet: "#a89b8a"
+    line: "#453b32"
+    tint: "#2b241e"
+    highlight: "{{ vars.secondary | mix(vars.colors.background, 62) }}"

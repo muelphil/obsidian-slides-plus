@@ -1,0 +1,23 @@
+name: plain
+extends: meridian
+description: Black on white with one accent color and a lot of space
+css: css/plain.css
+vars:
+  primary: "#1f4fd8"
+  secondary: "#e0a100"
+  colors:
+    text: "#2b2b2e"
+    heading: "#0d0d0f"
+    quiet: "#6d6d73"
+    line: "#e2e2e6"
+    tint: "#f4f4f6"
+    cover: "{{ vars.colors.background }}"
+    coverGlow: "{{ vars.colors.cover }}"
+    section: "{{ vars.colors.background }}"
+    sectionGlow: "{{ vars.colors.section }}"
+  # Section names (H2): bottom, top or none
+  sections: none
+options:
+  transition: none
+  backgroundTransition: none
+  highlightTheme: theme-colors

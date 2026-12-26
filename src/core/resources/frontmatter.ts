@@ -2,6 +2,11 @@ import { type Dict, isDict } from "../types";
 
 const FRONTMATTER = /^---[ \t]*\r?\n([\s\S]*?)\r?\n?---[ \t]*(?:\r?\n|$)/;
 
+/** Git and some editors on Windows end lines with two characters. */
+function unixLines(text: string): string {
+    return text.replace(/\r\n/g, "\n");
+}
+
 /** Separate a note's properties from its text. */
 export function splitFrontmatter(
     text: string,
@@ -9,7 +14,7 @@ export function splitFrontmatter(
 ): { properties: Dict; body: string; offset: number } {
     const source = text.replace(/^\uFEFF/, "");
     const match = FRONTMATTER.exec(source);
-    if (!match) return { properties: {}, body: source, offset: 0 };
+    if (!match) return { properties: {}, body: unixLines(source), offset: 0 };
     let properties: unknown;
     try {
         properties = parseYaml(match[1]);
@@ -18,7 +23,7 @@ export function splitFrontmatter(
     }
     return {
         properties: isDict(properties) ? properties : {},
-        body: source.slice(match[0].length),
+        body: unixLines(source.slice(match[0].length)),
         offset: match[0].length,
     };
 }

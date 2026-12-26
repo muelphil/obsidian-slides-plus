@@ -17,6 +17,7 @@ import {
     rebaseUrls,
     scopeStylesheet,
 } from "../render/css";
+import { type DeriveOptions, deriveVars, fillIn } from "../render/derive";
 import { configureDiagrams, mermaidArgs } from "../render/mermaid";
 import { MarkdownRenderer } from "../render/renderer";
 import { LayeredScope } from "../render/scope";
@@ -131,8 +132,11 @@ export class DeckRenderer {
     /** From `<!--set-->`: applies from its slide onwards. */
     private sticky: Dict = {};
     private readonly now = new Date();
+    private readonly derive: DeriveOptions;
 
     constructor(private readonly context: DeckContext) {
+        const { filters, print, report } = context;
+        this.derive = { filters, print, report };
         this.headings = this.indexHeadings(context.drafts.map((d) => d.body));
     }
 
@@ -309,12 +313,13 @@ export class DeckRenderer {
     /** Lowest first: defaults, theme, deck, `set` directives. */
     private baseVars(theme: Theme | null): Dict {
         const { defaults, deck } = this.context;
-        return mergeLayers(
+        const values = mergeLayers(
             defaults.vars,
             theme?.manifest.vars,
             deck.vars,
             this.sticky,
         );
+        return deriveVars(values, this.derive);
     }
 
     private baseMermaid(theme: Theme | null): Dict {
@@ -341,7 +346,7 @@ export class DeckRenderer {
         });
         const body = configureDiagrams(
             showCode(template.text) + footer,
-            state.mermaid,
+            fillIn(state.mermaid, { vars: state.vars }, this.derive),
             this.context.host,
         );
         const notes = draft.marker
@@ -466,30 +471,31 @@ export class DeckRenderer {
                 .map(({ theme }) => theme)
                 .filter((theme) => theme !== null && theme !== deckTheme),
         );
+        const shared = this.deckProperties(slides.length);
         return [
-            this.deckRule(slides.length),
-            ...slides.map((slide) => this.slideRule(slide)),
+            cssRule(":root", shared),
+            ...slides.map((slide) => this.slideRule(slide, new Set(shared))),
             ...[...others].map((theme) => this.scopedTheme(theme)),
         ].join("");
     }
 
-    private deckRule(total: number): string {
+    private deckProperties(total: number): string[] {
         const { title, subtitle, author, date } = this.context.properties;
-        return cssRule(
-            ":root",
-            cssProperties({
-                deck: {
-                    title: cssText(title),
-                    subtitle: cssText(subtitle),
-                    author: cssText(author),
-                    date: cssText(date && this.context.print(date)),
-                },
-                slides: { total },
-            }),
-        );
+        const vars = this.baseVars(this.context.theme);
+        return cssProperties({
+            ...withUnits(vars),
+            deck: {
+                title: cssText(title),
+                subtitle: cssText(subtitle),
+                author: cssText(author),
+                date: cssText(date && this.context.print(date)),
+            },
+            slides: { total },
+        });
     }
 
-    private slideRule(slide: SlideInfo): string {
+    /** Only what differs from the rest of the deck. */
+    private slideRule(slide: SlideInfo, shared: Set<string>): string {
         const levels: Dict = {};
         for (const level of LEVELS) {
             const heading = this.headings.at(slide.index - 1, level);
@@ -509,7 +515,7 @@ export class DeckRenderer {
                 ...withUnits(slide.vars),
                 slide: { number: slide.index, theme: cssText(slide.theme) },
                 ...levels,
-            }),
+            }).filter((declaration) => !shared.has(declaration)),
         );
     }
 

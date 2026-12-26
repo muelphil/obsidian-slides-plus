@@ -6,12 +6,13 @@ They go to the top of a deck, or into the defaults file for all decks. A theme s
 
 | Property | Meaning |
 | --- | --- |
-| `theme` | Name of a [theme](/extend/themes), or a CSS file. `default` is the theme from the settings |
+| `theme` | Name of a [theme](/guide/themes), or a CSS file. `default` is the theme from the settings |
+| `primary`, `secondary` | [Main colors](/guide/themes#colors), short for `vars.primary` and `vars.secondary` |
 | `title`, `subtitle`, `author`, `date` | Shown by title templates |
 | `vars` | [Your values](/guide/values) |
 | `width`, `height`, `margin`, `center` | Size of a slide in pixels, space around it, centered vertically |
 | `css`, `remoteCSS` | More stylesheets |
-| `highlightTheme` | Colors of code: `zenburn`, `monokai`, `vs2015` or a file |
+| `highlightTheme` | Colors of code: `zenburn`, `monokai`, `vs2015`, `theme-colors` for those of the theme, or a file |
 | `mermaid` | [Options for diagrams](/guide/diagrams) |
 | `chartColors` | Colors of the series in charts |
 | `transition`, `transitionSpeed`, `backgroundTransition` | [Motion](/guide/motion) |

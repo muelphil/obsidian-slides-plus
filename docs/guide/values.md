@@ -84,4 +84,4 @@ Other apps show tags, but hide comments. Turn tags off in **Settings → Authori
 
 ## Values in CSS
 
-Values reach styles as variables: `var(--se-slide-number)`, `var(--se-h2-title)`, and `var(--se-accent)` for `vars.accent`.
+Values reach styles as variables: `var(--se-slide-number)`, `var(--se-h2-title)`, and `var(--se-primary)` for `vars.primary`.

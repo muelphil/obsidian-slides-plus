@@ -1,11 +1,12 @@
 # Skills for AI agents
 
-A skill is a folder with a Markdown file that tells an AI agent how to do a task. Two come with Slides++:
+A skill is a folder with a Markdown file that tells an AI agent how to do a task. Three come with Slides++:
 
 | Skill | Ask for | What happens |
 | --- | --- | --- |
 | [create-slides](https://github.com/muelphil/obsidian-slides-plus/tree/main/skills/create-slides) | “Make slides from my notes on …” | The agent writes a deck, checks it on the command line and looks at every slide |
-| [pptx-to-theme](https://github.com/muelphil/obsidian-slides-plus/tree/main/skills/pptx-to-theme) | “Make a theme from this template.pptx” | It reads colors, fonts, layouts and images from the file, writes a theme folder and compares the result |
+| [create-theme](https://github.com/muelphil/obsidian-slides-plus/tree/main/skills/create-theme) | “Make a theme in dark green with serif titles” | It extends a built-in theme, and looks at pictures of a test deck until all slides work |
+| [pptx-to-theme](https://github.com/muelphil/obsidian-slides-plus/tree/main/skills/pptx-to-theme) | “Make a theme from this template.pptx” | It reads colors, fonts, layouts and images from the file, goes on with `create-theme` and compares the result |
 
 ## Install them
 
@@ -54,7 +55,7 @@ An old presentation works as a source, too: “Turn `Old talk.pptx` into a deck.
 
 ## Make a theme
 
-[Your company's template](/extend/themes#from-a-powerpoint-file) shows how to turn a PowerPoint file into a theme.
+Describe [a new look](/extend/themes#with-an-ai-agent), or give the agent [a PowerPoint file](/extend/themes#from-a-powerpoint-file).
 
 ::: warning
 The agent runs on your computer, and its provider sees the files it reads. Check whether you may share them, such as internal presentations.

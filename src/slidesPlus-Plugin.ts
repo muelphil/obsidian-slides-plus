@@ -1,8 +1,9 @@
-import { addIcon, Notice, Plugin, type TAbstractFile } from "obsidian";
+import { addIcon, Notice, Plugin, type TAbstractFile, TFile } from "obsidian";
 import * as packedFiles from "packed-files";
 import type { SlidesPlusSettings } from "./@types";
 import type { DeckExtension } from "./core/extensions";
 import { registerAuthoring } from "./editor";
+import { ThemePicker } from "./editor/themePicker";
 import { EmbeddedSlideProcessor } from "./obsidian/embeddedSlideProcessor";
 import { ObsidianUtils } from "./obsidian/obsidianUtils";
 import { AutoCompleteSuggest } from "./obsidian/suggesters/AutoCompleteSuggester";
@@ -137,6 +138,16 @@ export class SlidesPlusPlugin extends Plugin {
         });
 
         this.addCommand({
+            id: "choose-theme",
+            name: "Choose theme",
+            checkCallback: (checking) => {
+                const file = this.app.workspace.getActiveFile();
+                if (file?.extension !== "md") return false;
+                if (!checking) this.chooseTheme(file);
+                return true;
+            },
+        });
+        this.addCommand({
             id: "connect-phone",
             name: "Connect phone as remote",
             checkCallback: (checking) => {
@@ -252,6 +263,10 @@ export class SlidesPlusPlugin extends Plugin {
 
     getTargetName(): string {
         return this.target ? this.target.name : "";
+    }
+
+    chooseTheme(file: TAbstractFile | null = this.getTargetFile()): void {
+        if (file instanceof TFile) new ThemePicker(this.app, this, file).open();
     }
 
     getTargetFile(): TAbstractFile | null {

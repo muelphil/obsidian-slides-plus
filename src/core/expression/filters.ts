@@ -1,4 +1,5 @@
 import { type ResourceHost, toText } from "../types";
+import { COLOR_FILTERS } from "./colors";
 import { compare, type Filters, truthy } from "./evaluate";
 import type { Print } from "./print";
 
@@ -32,6 +33,7 @@ const property = (item: unknown, key: unknown): unknown =>
 
 export function createFilters(host: ResourceHost, print: Print): Filters {
     return {
+        ...COLOR_FILTERS,
         default: (value, fallback) =>
             truthy(value) || value === 0 || value === false ? value : fallback,
         upper: (value) => toText(value).toUpperCase(),

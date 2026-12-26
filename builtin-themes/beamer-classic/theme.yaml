@@ -1,0 +1,7 @@
+name: beamer-classic
+extends: beamer
+description: LaTeX Beamer without a theme, the look of its first slides
+css: css/classic.css
+vars:
+  primary: "#3333b3"
+  secondary: "#ff0000"

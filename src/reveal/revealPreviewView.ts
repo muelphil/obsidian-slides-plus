@@ -54,6 +54,10 @@ export class RevealPreviewView extends ItemView {
             this.openSpeakerView();
         });
 
+        this.addAction("palette", "Choose theme", () => {
+            this.plugin.chooseTheme();
+        });
+
         this.gridAction = this.addAction("grid", "Show grid", () => {
             settings.showGrid = !settings.showGrid;
             this.plugin.obsidianUtils.decks.invalidate();

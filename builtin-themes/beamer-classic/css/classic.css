@@ -1,0 +1,94 @@
+/* Beamer's theme “default”: colored titles, triangles and no bars. */
+
+:root {
+  --bm-foot: 0px;
+  --bm-shadow: none;
+  --bm-rounding: 0px;
+  --mr-side: 100px;              /* 1 cm */
+  --mr-wide: 100px;
+}
+
+.reveal .mr-content > :is(h2, h3, .mr-h3):first-child {
+  background: none;
+  color: var(--se-primary);
+}
+
+.reveal .bm-title-box {
+  background: none;
+  color: var(--se-primary);
+}
+
+.reveal ul > li::before {
+  top: 0.33em;
+  width: 0.5em;
+  height: 0.58em;
+  border-radius: 0;
+  background: var(--se-primary);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.reveal .accent-box ul > li::before {
+  background: currentcolor;
+}
+
+.reveal ol > li::before {
+  content: counter(list-item) ".";
+  top: 0;
+  left: -1.1em;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--se-primary);
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.reveal .se-toc-index {
+  display: none;
+}
+
+.reveal .se-toc .se-toc-3 {
+  margin-left: 1.5em;
+}
+
+.reveal .se-toc-3::before {
+  display: none;
+}
+
+/* Blocks have a colored title and no background. */
+.reveal .callout,
+.reveal .callout .callout-title,
+.reveal .card > .se-slot,
+.reveal .se-slot.card,
+.reveal .block.card,
+.reveal .card :is(h3, h4):first-child {
+  background: none;
+}
+
+.reveal .callout .callout-title {
+  padding: 0 0 6px;
+  color: var(--bm-block);
+}
+
+.reveal .callout-title-inner,
+.reveal .card :is(h3, h4):first-child {
+  color: inherit;
+  font-size: 1.1em;              /* \large */
+}
+
+.reveal .card :is(h3, h4):first-child {
+  padding: 0;
+  margin: 0 0 0.2em;
+  color: var(--se-primary);
+}
+
+.reveal .callout .callout-content,
+.reveal .card > .se-slot,
+.reveal .se-slot.card,
+.reveal .block.card {
+  padding: 0;
+}
+
+.reveal .bm-footline {
+  display: none;
+}

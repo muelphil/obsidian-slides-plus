@@ -20,9 +20,9 @@ features:
   - title: Citations and footnotes
     details: Cite the paper notes in your vault. Numbers and the list of references take care of themselves.
     link: /guide/references
-  - title: Themes in a folder
-    details: One file of settings, a few templates and some CSS. Extend a built-in theme or make one from a PowerPoint file.
-    link: /extend/themes
+  - title: Themes with two colors to change
+    details: From plain to chalkboard to LaTeX Beamer. Describe your own to an AI agent, or make one from a PowerPoint file.
+    link: /guide/themes
   - title: Tools for presenting
     details: Whiteboard, speaker view, slide menu, laser pointer and a remote for your phone are built in. Small scripts add your own.
     link: /extend/extensions
