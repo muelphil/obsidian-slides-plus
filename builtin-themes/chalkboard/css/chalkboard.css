@@ -103,6 +103,10 @@
   background: rgb(255 255 255 / 0.05);
 }
 
+.reveal .slides :is(.has-dark-background, .has-light-background) pre code {
+  background: var(--se-colors-background);
+}
+
 .reveal .card > .se-slot.accent-box,
 .reveal .se-slot.accent-box,
 .reveal .block.accent-box {

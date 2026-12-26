@@ -94,6 +94,11 @@ export interface CompiledDeck {
     properties: Dict;
     /** Stylesheets of the deck's theme as vault paths. */
     stylesheets: string[];
+    /**
+     * The content of these stylesheets when slides use other themes, changed so
+     * that it does not reach them.
+     */
+    limitedStylesheets: string[] | null;
     /** Files that the deck is made of, besides its own. */
     dependencies: ReadonlySet<string>;
     /** Generated custom properties and scoped styles of other themes. */
@@ -336,6 +341,7 @@ class DeckCompiler {
             markdown: this.transform("after", markdown, extensions),
             properties,
             stylesheets: theme?.css ?? [],
+            limitedStylesheets: deck.limitedStylesheets(),
             dependencies: this.library.used,
             css: deck.css(slides.map((slide) => slide.info)),
             slides: slides.map((slide) => slide.info),

@@ -97,7 +97,7 @@ A color
 A picture
 
 ---
-<!--slide template=statement background-gradient="linear-gradient(120deg, #fbe3c4, #cfe6e6)"-->
+<!--slide class="has-light-background" template=statement background-gradient="linear-gradient(120deg, #fbe3c4, #cfe6e6)"-->
 
 A gradient
 ```
@@ -110,3 +110,4 @@ A gradient
 | `background-opacity=0.5` | Fade the background |
 | `background-video="[[waves.mp4]]"`, `background-video-loop=true` | Video |
 | `background-iframe="https://…"` | Website |
+| `class="has-dark-background"`, `class="has-light-background"` | Light or dark text. Colors choose it by themselves, pictures, videos and gradients do not |

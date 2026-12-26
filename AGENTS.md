@@ -29,7 +29,7 @@ The skills are written for users of the plugin, and ship with it. In this reposi
 
 - All extend `meridian`. A change there reaches every theme, so look at pictures of several.
 - Each sets `vars.primary` and `vars.secondary` as plain colors. Other colors are calculated from them in `theme.yaml`, and CSS uses the variables. Write no color twice.
-- All have the same templates, so that decks can switch.
+- All have the same templates, so that decks can switch. A theme with a look of its own has all of them and the overlay in its folder. Only variants, such as `paper-dark`, use those of their base. A test checks this.
 - Fonts are in the theme's folder, reduced to the letters needed, with their license.
 - After a visible change, build and run `node scripts/theme-previews.mjs <theme>`. The website and the command **Choose theme** show these pictures. A new theme appears on both by itself.
 

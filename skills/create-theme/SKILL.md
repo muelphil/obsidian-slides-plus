@@ -179,6 +179,7 @@ Rules:
 - Give new classes a short prefix of your own, here `ol-`. Start rules for slides with `.reveal`.
 - Keep the empty lines around `{{ slots.content }}`. Without them, Markdown stays plain text.
 - Keep the names `title`, `section`, `default`, `wide`, `statement` and `toc`, so that decks can switch themes. Another layout gets a new template with a clear name and `description`.
+- A theme with a look of its own has all six templates and `overlays/frame.md` in its own folder. Copy those that you do not change from the theme it extends. If a template is missing, slides get `default`.
 - On dark backgrounds, add `has-dark-background` and set light colors for headings, text and links of that template.
 - `theme.path` is the folder of the theme. In CSS, `url(…)` is relative to the CSS file: `url("../assets/photo.jpg")`.
 - A logo can vanish on a dark background. Use a light version if there is one. If not, put a white plate behind it. Do not recolor it.

@@ -37,6 +37,18 @@ export const COLOR_FILTERS: Filters = {
     },
 };
 
+/** Class that gives text on this color a color to read it. */
+export function backgroundClass(value: unknown): string | null {
+    try {
+        return Color(toText(value)).isLight()
+            ? "has-light-background"
+            : "has-dark-background";
+    } catch {
+        // A picture, a gradient or a CSS variable
+        return null;
+    }
+}
+
 function mix(value: unknown, other: unknown, percent: unknown): string {
     const share = Math.min(100, Math.max(0, Number(percent))) / 100;
     return hex(read(value).mix(read(other), share || 0));

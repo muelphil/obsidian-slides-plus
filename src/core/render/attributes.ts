@@ -1,3 +1,4 @@
+import { backgroundClass } from "../expression/colors";
 import { type Dict, toText } from "../types";
 
 /** Names Reveal knows as `data-…`. */
@@ -105,8 +106,14 @@ export function elementAnnotation(args: Dict): string {
 
 /** `<!--slot left class="card" bg="#eee"-->` for the box around a slot. */
 export function slotAttributes(args: Dict): string {
+    const background = backgroundClass(args.bg);
+    const isChosen = /\bhas-(light|dark)-background\b/.test(toText(args.class));
     return attributeText(
-        mergeAttributes({ class: "se-slot" }, styleAttributes(args)),
+        mergeAttributes(
+            { class: "se-slot" },
+            background && !isChosen ? { class: background } : {},
+            styleAttributes(args),
+        ),
     );
 }
 

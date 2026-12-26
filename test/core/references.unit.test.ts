@@ -211,7 +211,7 @@ describe("slots", () => {
         );
         expect(body.match(/<div class="se-slot[^>]*>/g)).toEqual([
             '<div class="se-slot">',
-            '<div class="se-slot card" style="background: #901a1e; color: white">',
+            '<div class="se-slot has-dark-background card" style="background: #901a1e; color: white">',
             '<div class="se-slot">',
             '<div class="se-slot">',
         ]);

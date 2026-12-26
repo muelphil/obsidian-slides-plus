@@ -101,7 +101,12 @@ export class RevealRenderer {
         // Slides already name their template.
         options.defaultTemplate = "";
         // A theme's first stylesheet takes the place of Reveal's own theme.
-        const stylesheets = [...deck.stylesheets];
+        const themeStyles = [...(deck.limitedStylesheets ?? [])];
+        const stylesheets = deck.limitedStylesheets
+            ? []
+            : [...deck.stylesheets];
+        const standsAlone = deck.theme && !deck.theme.manifest.base;
+        const firstStyle = standsAlone ? themeStyles.shift() : undefined;
         if (deck.theme) {
             options.theme =
                 deck.theme.manifest.base ?? stylesheets.shift() ?? "white";
@@ -181,7 +186,9 @@ export class RevealRenderer {
         const context: object = Object.assign(options, {
             title,
             slides,
-            themeUrl,
+            themeUrl: firstStyle === undefined && themeUrl,
+            firstStyle,
+            themeStyles,
             highlightThemeUrl,
             cssPaths,
             generatedCss: deck.css,

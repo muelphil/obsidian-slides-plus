@@ -1,4 +1,4 @@
-import Color from "color";
+import { backgroundClass } from "../../core/expression/colors";
 import type { AttributeTransformer, Properties } from "./index";
 
 export class BackgroundTransformer implements AttributeTransformer {
@@ -7,16 +7,14 @@ export class BackgroundTransformer implements AttributeTransformer {
         const target = element.getAttribute("onTarget");
 
         if (bg !== undefined) {
-            const color = this.readColor(bg);
+            const textClass = backgroundClass(bg);
 
-            if (color) {
-                if (color.isLight()) {
-                    element.addClass("has-light-background");
-                    element.deleteClass("has-dark-background");
-                } else {
-                    element.addClass("has-dark-background");
-                    element.deleteClass("has-light-background");
-                }
+            if (textClass) {
+                // The author knows better, as with a picture above the color.
+                const isChosen =
+                    element.hasClass("has-light-background") ||
+                    element.hasClass("has-dark-background");
+                if (!isChosen) element.addClass(textClass);
 
                 element.deleteAttribute("bg");
                 if (target && target === "slide") {
@@ -34,14 +32,6 @@ export class BackgroundTransformer implements AttributeTransformer {
                     element.addAttribute("data-background-image", bg);
                 }
             }
-        }
-    }
-
-    readColor(bg: string) {
-        try {
-            return Color(bg);
-        } catch {
-            return null;
         }
     }
 }

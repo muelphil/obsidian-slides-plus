@@ -788,7 +788,7 @@ Add `slower` or `faster` for the speed.
 A picture as background
 
 ---
-<!--slide template=statement background-gradient="linear-gradient(120deg, #fbe3c4, #cfe6e6)"-->
+<!--slide class="has-light-background" template=statement background-gradient="linear-gradient(120deg, #fbe3c4, #cfe6e6)"-->
 
 A gradient as background
 
@@ -809,10 +809,11 @@ A gradient as background
 | `background-gradient` | A CSS gradient |
 | `background-video="[[waves.mp4]]"` | A video, with `background-video-loop=true` |
 | `background-iframe="https://…"` | A website |
+| `class="has-dark-background"` | Light text. For dark text, `has-light-background` |
 <!--style class="compact full"-->
 
 ---
-<!--slide theme=meridian-dark background-video="[[waves.mp4]]" background-video-loop=true template=statement-->
+<!--slide class="has-dark-background" background-video="[[waves.mp4]]" background-video-loop=true template=statement-->
 
 A video as background
 
@@ -1043,7 +1044,7 @@ secondary: "#e8963a"
 
 Two properties change all colors of the theme, also in charts and diagrams. Functions calculate the others, and your own:
 
-<!--quadrants gap="0.7em"-->
+<!--quadrants gap="0.5em"-->
 <!--slot nw class=card style="background: {{ vars.primary | darken(40) }}; color: {{ vars.primary | darken(40) | contrast }}"-->
 vars.primary | darken(40)
 <!--slot ne class=card style="background: {{ vars.primary | lighten(70) }}; color: {{ vars.primary | lighten(70) | contrast }}"-->

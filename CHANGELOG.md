@@ -8,6 +8,7 @@ The first version of Slides++, based on Slides Extended 2.5.4. [Coming from Slid
 - Components as notes, built in and your own
 - Theme folders with templates, overlays, values and inheritance. Built in: Meridian, Plain and Paper, each also dark, Terminal, Poster, Chalkboard, and two that look like LaTeX Beamer
 - Two main colors, `primary` and `secondary`, change a whole theme. Its other colors are calculated
+- `class="has-dark-background"` and `has-light-background` set the text color on pictures, videos and gradients
 - The command “Choose theme” shows all themes with pictures
 - Footnotes and citations with their own numbers, styles and lists
 - Extensions with their own options: citation keys, captions, whiteboard, slide menu, laser pointer, and your own

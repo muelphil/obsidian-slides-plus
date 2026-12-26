@@ -18,6 +18,7 @@ import {
     scopeStylesheet,
 } from "../render/css";
 import { type DeriveOptions, deriveVars, fillIn } from "../render/derive";
+import { limitStylesheet } from "../render/limitCss";
 import { configureDiagrams, mermaidArgs } from "../render/mermaid";
 import { MarkdownRenderer } from "../render/renderer";
 import { LayeredScope } from "../render/scope";
@@ -400,9 +401,14 @@ export class DeckRenderer {
             ((index === 0 && manifest.firstTemplate) || undefined);
         // An empty slide stays empty, unless its template brings the content.
         if (own === undefined && draft.body.trim() === "") return plain;
-        const chosen =
-            own ?? (properties.defaultTemplate || manifest.defaultTemplate);
-        const note = this.findFile("templates", chosen, draft.theme);
+        const standard = properties.defaultTemplate || manifest.defaultTemplate;
+        const chosen = own ?? standard;
+        const note = this.findFile(
+            "templates",
+            chosen,
+            draft.theme,
+            manifest.defaultTemplate,
+        );
         if (!note) return plain;
         if (LEGACY_TEMPLATE.test(note.body)) {
             const link = stripBrackets(toText(chosen));
@@ -447,6 +453,7 @@ export class DeckRenderer {
         folder: ThemeFolder,
         chosen: unknown,
         theme: Theme | null,
+        fallback?: string,
     ): Note | null {
         const { library, themes, path: deck, report } = this.context;
         const value = toText(chosen);
@@ -457,26 +464,49 @@ export class DeckRenderer {
             : themes.find(theme, folder, link);
         const path = themed ?? library.resolve(link, deck);
         const note = path ? library.read(path) : null;
-        if (!note) {
-            report(`"${link}" was not found in the ${folder} folder`, "error");
-        }
-        return note;
+        if (note) return note;
+        const other = fallback && themes.find(theme, folder, fallback);
+        report(
+            `"${link}" was not found in the ${folder} folder${other ? `. "${fallback}" takes its place` : ""}`,
+            other ? "warning" : "error",
+        );
+        return other ? library.read(other) : null;
     }
 
     /** Custom properties of each slide, and styles of additional themes. */
     css(slides: SlideInfo[]): string {
-        const { drafts, theme: deckTheme } = this.context;
-        const others = new Set(
-            drafts
-                .map(({ theme }) => theme)
-                .filter((theme) => theme !== null && theme !== deckTheme),
-        );
         const shared = this.deckProperties(slides.length);
         return [
             cssRule(":root", shared),
             ...slides.map((slide) => this.slideRule(slide, new Set(shared))),
-            ...[...others].map((theme) => this.scopedTheme(theme)),
+            ...this.otherThemes().map((theme) =>
+                this.stylesheets(theme, (css) =>
+                    scopeStylesheet(css, slidesWith(theme)),
+                ).join(""),
+            ),
         ].join("");
+    }
+
+    /**
+     * The deck theme's stylesheets without effect on slides that use another
+     * theme, or null when there are none.
+     */
+    limitedStylesheets(): string[] | null {
+        const others = this.otherThemes().map(slidesWith);
+        return others.length > 0
+            ? this.stylesheets(this.context.theme, (css) =>
+                  limitStylesheet(css, others),
+              )
+            : null;
+    }
+
+    /** Themes of single slides. */
+    private otherThemes(): Theme[] {
+        const { drafts, theme: deckTheme } = this.context;
+        const themes = drafts.map(({ theme }) => theme);
+        return [...new Set(themes)].filter(
+            (theme) => theme !== null && theme !== deckTheme,
+        );
     }
 
     private deckProperties(total: number): string[] {
@@ -519,22 +549,25 @@ export class DeckRenderer {
         );
     }
 
-    private scopedTheme(theme: Theme): string {
+    /** Content of a theme's stylesheets, to put into the page. */
+    private stylesheets(
+        theme: Theme | null,
+        change: (css: string) => string,
+    ): string[] {
         const { host, report, base } = this.context;
-        return theme.css
-            .map((path) => {
-                const css = host.readFile(path);
-                if (css === null) {
-                    report(`Stylesheet "${path}" was not found`, "error");
-                    return "";
-                }
-                return scopeStylesheet(
-                    rebaseUrls(css, base + folderOf(path)),
-                    `[data-se-theme="${theme.id}"]`,
-                );
-            })
-            .join("");
+        return (theme?.css ?? []).map((path) => {
+            const css = host.readFile(path);
+            if (css === null) {
+                report(`Stylesheet "${path}" was not found`, "error");
+                return "";
+            }
+            return change(rebaseUrls(css, base + folderOf(path)));
+        });
     }
+}
+
+function slidesWith(theme: Theme): string {
+    return `[data-se-theme="${theme.id}"]`;
 }
 
 /** What directives have changed. The slide's own choices beat its template's. */

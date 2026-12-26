@@ -227,3 +227,14 @@ test('Parse Comment with rotate property', () => {
 	const expected = Comment.of('slide', ['transform: rotate(-10deg)']);
 	expect(parsed).toStrictEqual(expected);
 });
+
+test('A class for the text color wins over the color of the background', () => {
+	YamlStore.getInstance().options = getSlideOptions({});
+
+	const parsed = new CommentParser().parseLine(
+		`<!-- slide bg="black" class="has-light-background" -->`,
+	);
+
+	expect(parsed.hasClass('has-light-background')).toBe(true);
+	expect(parsed.hasClass('has-dark-background')).toBe(false);
+});

@@ -54,6 +54,32 @@
   --r-link-color: var(--se-colors-link);
 }
 
+/* Slides and boxes with a picture, video or color behind them */
+.reveal .slides .has-dark-background {
+  --mr-on: var(--se-colors-onDark);
+  --r-link-color: var(--se-colors-linkOnDark);
+}
+
+.reveal .slides .has-light-background {
+  --mr-on: var(--se-colors-onLight);
+  --r-link-color: var(--se-colors-linkOnLight);
+}
+
+.reveal .slides :is(.has-dark-background, .has-light-background) {
+  --r-main-color: var(--mr-on);
+  --r-heading-color: var(--mr-on);
+  --se-colors-quiet: color-mix(in srgb, var(--mr-on) 78%, transparent);
+  color: var(--mr-on);
+}
+
+/* Blocks of code keep their own background. */
+.reveal .slides :is(.has-dark-background, .has-light-background) pre {
+  --r-main-color: var(--se-colors-text);
+  --r-heading-color: var(--se-colors-heading);
+  --r-link-color: var(--se-colors-link);
+  --se-colors-quiet: color-mix(in srgb, var(--se-colors-text) 72%, transparent);
+}
+
 .reveal-viewport {
   background-color: var(--r-background-color);
 }

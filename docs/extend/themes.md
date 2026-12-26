@@ -101,6 +101,7 @@ A theme sets `primary` and `secondary`. Meridian calculates all other colors fro
 | `onPrimary` | Text on `primary` | White or almost black |
 | `cover`, `coverGlow`, `onCover` | Title slides: background, light in the corner, text | From `heading` |
 | `section`, `sectionGlow`, `onSection` | Section slides | From `tint` |
+| `onDark`, `onLight`, `linkOnDark`, `linkOnLight` | Slides and boxes with a background of their own | `text` and `link`, changed as far as needed |
 
 Set one to change only that. The calculation is an [expression](/reference/values) with [functions for colors](/reference/values#colors), and you can write your own:
 
@@ -211,6 +212,12 @@ Decks can switch between themes that have the same templates. All built-in ones 
 | `wide` | A large figure |
 | `statement` | One sentence |
 | `toc` | Table of contents |
+
+If a slide names a template that its theme does not have, it gets the theme's `defaultTemplate`, and the problem is listed.
+
+A theme with `extends` also uses templates, components and overlays of the other theme, unless it has a file with the same name. For a look of its own, a theme needs all six templates and the overlay: copy them and change what is different. A variant, such as other colors, needs none.
+
+When a slide has another theme than its deck, the styles of the two do not mix.
 
 ## The overlay
 

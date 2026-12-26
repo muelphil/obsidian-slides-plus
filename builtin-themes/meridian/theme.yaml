@@ -36,6 +36,11 @@ vars:
     section: "{{ vars.colors.tint }}"
     sectionGlow: "{{ vars.primary | mix(vars.colors.section, 70) }}"
     onSection: "{{ vars.colors.heading }}"
+    # Text and links on slides and boxes with a background of their own
+    onDark: "{{ (vars.colors.text | contrast) == '#ffffff' ? '#ffffff' : vars.colors.text }}"
+    onLight: "{{ (vars.colors.text | contrast) == '#ffffff' ? vars.colors.text : '#1c2126' }}"
+    linkOnDark: "{{ vars.colors.link | readable('#10151c') }}"
+    linkOnLight: "{{ vars.colors.link | readable('#ffffff') }}"
   # Section names (H2): bottom, top or none
   sections: bottom
   # The footer is on title and section slides, too

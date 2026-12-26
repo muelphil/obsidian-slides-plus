@@ -126,7 +126,7 @@
 }
 
 /* A slide with a background of its own. */
-.reveal .mr-statement:is([data-background-gradient], [data-background-image], [data-background-video], .has-light-background) :is(.mr-content > p, .mr-source) {
+.reveal .mr-statement:is([data-background-gradient], [data-background-image], [data-background-video], .has-light-background, .has-dark-background) :is(.mr-content > p, .mr-source) {
   color: var(--r-heading-color);
 }
 

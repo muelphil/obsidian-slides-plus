@@ -274,7 +274,7 @@
   background: var(--se-colors-tint);
 }
 
-.reveal section :not(pre) > code {
+.reveal .slides section :not(pre) > code {
   padding: 0;
   background: none;
   color: inherit;
@@ -289,6 +289,11 @@
 .reveal pre code {
   padding: 0;
   background: none;
+}
+
+.reveal .slides :is(.has-dark-background, .has-light-background) pre code {
+  padding: 0.5em;
+  background: var(--se-colors-background);
 }
 
 .reveal .se-figure figcaption p {
