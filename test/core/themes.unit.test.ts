@@ -26,6 +26,21 @@ describe("built-in themes", () => {
     });
 });
 
+describe("drawings of built-in themes", () => {
+    // Reveal copies the classes of a slide to its background, which has the
+    // size of the window. They would appear twice.
+    it.each(readdirSync("builtin-themes"))("%s says where", (theme) => {
+        const folder = `builtin-themes/${theme}/css`;
+        const files = existsSync(folder) ? readdirSync(folder) : [];
+        const css = files
+            .map((file) => readFileSync(`${folder}/${file}`, "utf-8"))
+            .join("\n");
+        const unclear =
+            /^\.reveal (?::is\()?(?:\.mr-(?:title|section|statement|wide|default)\b(?!-)(?:, )?)+\)?::(?:before|after)/gm;
+        expect(css.match(unclear)).toBeNull();
+    });
+});
+
 describe("a missing template", () => {
     const files = {
         "Themes/base/theme.yaml": "defaultTemplate: default",

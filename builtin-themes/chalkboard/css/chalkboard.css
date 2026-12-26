@@ -20,20 +20,18 @@
   color-scheme: dark;
 }
 
-/* Traces of the sponge, and dust. */
+/* Traces of the sponge */
 .reveal-viewport,
-.reveal :is(.mr-title, .mr-section)::before {
+.reveal .slide-background:is(.mr-title, .mr-section)::after {
   background-image: url("../assets/board.svg");
   background-size: cover;
 }
 
 /* These have a background of their own. */
-.reveal :is(.mr-title, .mr-section)::before {
+.reveal .slide-background:is(.mr-title, .mr-section)::after {
   content: "";
   position: absolute;
   inset: 0;
-  width: 1600px;
-  height: 900px;
 }
 
 .reveal :is(h1, h2, h3, h4, .mr-h1, .mr-h3) {
@@ -160,11 +158,11 @@
 
 /* ---- Title: drawings on the right ---- */
 
-.reveal .mr-title::after {
+.reveal section.mr-title::after {
   content: "";
   position: absolute;
-  right: 40px;
-  bottom: 90px;
+  top: 190px;
+  left: 940px;
   width: 620px;
   height: 620px;
   background: linear-gradient(130deg, var(--se-secondary) 20%, #fff 45%, var(--se-primary) 78%);
@@ -173,7 +171,7 @@
 }
 
 /* A picture takes their place. */
-.reveal .mr-title:has(.mr-title-extra > :not(h1, h2, h3))::after {
+.reveal section.mr-title:has(.mr-title-extra > :not(h1, h2, h3))::after {
   content: none;
 }
 
